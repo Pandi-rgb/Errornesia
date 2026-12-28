@@ -1,0 +1,12 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "category": "language",
+  "locale": "id",
+  "version": "0.1.0",
+  "description": "Penjelasan error dan diagnostic umum JavaScript (JS/JSX).",
+  "appliesToLanguages": ["javascript", "javascriptreact"],
+  "sourceHints": ["eslint", "ts"],
+  "maintainers": ["maintainer"],
+  "references": ["https://developer.mozilla.org/en-US/docs/Web/JavaScript"]
+}

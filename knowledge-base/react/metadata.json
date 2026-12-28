@@ -1,0 +1,12 @@
+{
+  "id": "react",
+  "name": "React",
+  "category": "library",
+  "locale": "id",
+  "version": "0.1.0",
+  "description": "Penjelasan error umum React, JSX/TSX, dan React Hooks.",
+  "appliesToLanguages": ["javascriptreact", "typescriptreact"],
+  "sourceHints": ["eslint", "ts"],
+  "maintainers": ["maintainer"],
+  "references": ["https://react.dev/reference/react"]
+}

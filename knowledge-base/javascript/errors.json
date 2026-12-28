@@ -1,0 +1,337 @@
+{
+  "packId": "javascript",
+  "locale": "id",
+  "errors": [
+    {
+      "id": "javascript.eslint.no-undef",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-undef",
+      "match": {
+        "type": "regex",
+        "pattern": "'(.+)' is not defined",
+        "caseSensitive": false
+      },
+      "title": "Variabel atau fungsi belum didefinisikan",
+      "simpleExplanation": "Kamu memanggil nama variabel atau fungsi yang belum pernah dibuat, salah ketik, atau belum diimpor ke file ini.",
+      "technicalExplanation": "ESLint rule `no-undef` mendeteksi referensi identifier yang tidak ditemukan dalam scope lokal, scope luar, maupun daftar global environment.",
+      "possibleCauses": [
+        "Ada salah ketik (typo) pada nama variabel atau fungsi.",
+        "Lupa mendeklarasikan variabel dengan `const`, `let`, atau `var`.",
+        "Modul atau helper belum di-`import` ke file saat ini."
+      ],
+      "solutions": [
+        "Periksa ejaan nama variabel atau fungsi.",
+        "Deklarasikan variabel sebelum digunakan atau tambahkan `import` yang diperlukan."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "description": "Variabel belum dideklarasikan sebelum dipakai",
+          "before": "console.log(totalHarga);",
+          "after": "const totalHarga = 50000;\nconsole.log(totalHarga);"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-undef"],
+      "severityHint": "error",
+      "tags": ["scope", "variable"]
+    },
+    {
+      "id": "javascript.eslint.no-unused-vars",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-unused-vars",
+      "match": {
+        "type": "regex",
+        "pattern": "'(.+)' is (defined|assigned a value) but never used",
+        "caseSensitive": false
+      },
+      "title": "Variabel dideklarasikan tapi tidak pernah dipakai",
+      "simpleExplanation": "Ada variabel, parameter, atau import yang sudah ditulis tetapi tidak digunakan di bagian kode mana pun.",
+      "technicalExplanation": "ESLint rule `no-unused-vars` menandai binding yang tidak memiliki referensi baca di dalam scope.",
+      "possibleCauses": [
+        "Sisa kode lama saat melakukan refactoring atau debugging.",
+        "Salah ketik saat memanggil variabel sehingga variabel aslinya dianggap tidak terpakai."
+      ],
+      "solutions": [
+        "Hapus variabel atau import yang memang tidak dibutuhkan.",
+        "Gunakan awalan underscore (mis. `_unused`) jika parameter memang sengaja diabaikan."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "const nama = 'Budi';\nconst umur = 20;\nconsole.log(nama);",
+          "after": "const nama = 'Budi';\nconsole.log(nama);"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-unused-vars"],
+      "severityHint": "warning",
+      "tags": ["cleanup", "variable"]
+    },
+    {
+      "id": "javascript.eslint.no-const-assign",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-const-assign",
+      "match": {
+        "type": "regex",
+        "pattern": "'(.+)' is constant",
+        "caseSensitive": false
+      },
+      "title": "Nilai variabel const tidak bisa diubah ulang",
+      "simpleExplanation": "Kamu mencoba mengganti isi variabel yang dideklarasikan dengan `const`. Variabel `const` hanya bisa diisi sekali saat dibuat.",
+      "technicalExplanation": "ESLint rule `no-const-assign` mencegah assignment ulang pada binding yang dideklarasikan dengan `const`, yang akan memicu `TypeError` saat runtime.",
+      "possibleCauses": [
+        "Memakai `const` untuk nilai yang memang perlu berubah (seperti counter atau flag).",
+        "Tidak sengaja memakai nama variabel `const` yang sama saat ingin menyimpan hasil baru."
+      ],
+      "solutions": [
+        "Ganti deklarasi dari `const` ke `let` jika nilainya memang perlu diubah ulang.",
+        "Buat variabel `const` baru dengan nama berbeda jika tidak ingin mengubah nilai awal."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "const hitung = 0;\nhitung = 1;",
+          "after": "let hitung = 0;\nhitung = 1;"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-const-assign"],
+      "severityHint": "error",
+      "tags": ["const", "assignment"]
+    },
+    {
+      "id": "javascript.eslint.no-redeclare",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-redeclare",
+      "match": {
+        "type": "regex",
+        "pattern": "'(.+)' is already defined",
+        "caseSensitive": false
+      },
+      "title": "Nama variabel sudah pernah dideklarasikan",
+      "simpleExplanation": "Kamu membuat dua variabel dengan nama yang sama persis di dalam area (scope) kode yang sama.",
+      "technicalExplanation": "ESLint rule `no-redeclare` mencegah deklarasi ulang identifier dalam scope yang sama karena dapat menimpa nilai sebelumnya atau memicu `SyntaxError`.",
+      "possibleCauses": [
+        "Salin-tempel kode sehingga nama variabel ikut terduplikasi.",
+        "Menggunakan nama variabel yang sama dengan nama import atau variabel global."
+      ],
+      "solutions": [
+        "Ubah salah satu nama variabel agar unik dan deskriptif.",
+        "Hapus deklarasi ganda jika memang hanya ingin mengubah nilainya."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "let harga = 10000;\nlet harga = 20000;",
+          "after": "let harga = 10000;\nharga = 20000;"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-redeclare"],
+      "severityHint": "error",
+      "tags": ["scope", "duplicate"]
+    },
+    {
+      "id": "javascript.eslint.eqeqeq",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "eqeqeq",
+      "match": {
+        "type": "regex",
+        "pattern": "Expected '(===|!==)' and instead saw '(==|!=)'",
+        "caseSensitive": false
+      },
+      "title": "Gunakan perbandingan ketat (=== atau !==)",
+      "simpleExplanation": "Sebaiknya pakai `===` atau `!==` daripada `==` atau `!=` agar JavaScript tidak diam-diam mengubah tipe data saat membandingkan nilai.",
+      "technicalExplanation": "ESLint rule `eqeqeq` mewajibkan operator strict equality untuk menghindari bug akibat type coercion implisit (mis. `'0' == 0` bernilai `true`).",
+      "possibleCauses": [
+        "Terbiasa memakai `==` atau `!=` dari bahasa pemrograman lain.",
+        "Ingin membandingkan `null` dan `undefined` sekaligus."
+      ],
+      "solutions": [
+        "Ganti `==` menjadi `===` dan `!=` menjadi `!==`.",
+        "Pastikan kedua nilai yang dibandingkan sudah memiliki tipe data yang sama."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "if (status == 200) {\n  console.log('OK');\n}",
+          "after": "if (status === 200) {\n  console.log('OK');\n}"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/eqeqeq"],
+      "severityHint": "warning",
+      "tags": ["comparison", "coercion"]
+    },
+    {
+      "id": "javascript.eslint.no-unreachable",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-unreachable",
+      "match": {
+        "type": "substring",
+        "pattern": "Unreachable code",
+        "caseSensitive": false
+      },
+      "title": "Baris kode tidak akan pernah dijalankan",
+      "simpleExplanation": "Ada kode yang ditaruh setelah perintah `return`, `throw`, `break`, atau `continue`, sehingga JavaScript tidak akan pernah sampai ke baris itu.",
+      "technicalExplanation": "ESLint rule `no-unreachable` menandai statement yang berada sesudah control-flow terminator di dalam blok yang sama.",
+      "possibleCauses": [
+        "Lupa menghapus `console.log` atau kode lama di bawah `return`.",
+        "Salah menaruh posisi `return` di tengah fungsi."
+      ],
+      "solutions": [
+        "Pindahkan baris kode yang masih diperlukan ke atas `return` / `throw`.",
+        "Hapus baris tersebut jika memang sudah tidak digunakan."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "function tambah(a, b) {\n  return a + b;\n  console.log('selesai');\n}",
+          "after": "function tambah(a, b) {\n  console.log('selesai');\n  return a + b;\n}"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-unreachable"],
+      "severityHint": "warning",
+      "tags": ["control-flow", "return"]
+    },
+    {
+      "id": "javascript.eslint.no-dupe-keys",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-dupe-keys",
+      "match": {
+        "type": "regex",
+        "pattern": "Duplicate key '(.+)'",
+        "caseSensitive": false
+      },
+      "title": "Ada properti objek yang ditulis dua kali",
+      "simpleExplanation": "Di dalam satu objek `{ ... }`, terdapat dua key dengan nama yang sama sehingga nilai yang kedua akan menimpa yang pertama.",
+      "technicalExplanation": "ESLint rule `no-dupe-keys` mendeteksi duplikasi nama properti pada object literal.",
+      "possibleCauses": [
+        "Menambahkan properti baru tanpa sadar properti dengan nama sama sudah ada di atas.",
+        "Kesalahan saat copy-paste baris objek."
+      ],
+      "solutions": [
+        "Hapus salah satu key yang duplikat.",
+        "Ubah nama key jika memang ingin menyimpan dua data berbeda."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "const user = { nama: 'Ayu', nama: 'Dina' };",
+          "after": "const user = { nama: 'Dina' };"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-dupe-keys"],
+      "severityHint": "error",
+      "tags": ["object", "duplicate"]
+    },
+    {
+      "id": "javascript.eslint.no-console",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-console",
+      "match": {
+        "type": "substring",
+        "pattern": "Unexpected console statement",
+        "caseSensitive": false
+      },
+      "title": "Pernyataan console.log masih tertinggal",
+      "simpleExplanation": "Aturan linter mengingatkan ada `console.log` yang mungkin hanya dipakai saat debugging dan sebaiknya dibersihkan sebelum kode masuk produksi.",
+      "technicalExplanation": "ESLint rule `no-console` melarang pemanggilan method pada objek global `console` sesuai konfigurasi proyek.",
+      "possibleCauses": [
+        "Lupa menghapus `console.log` setelah selesai mengecek nilai variabel."
+      ],
+      "solutions": [
+        "Hapus `console.log` yang tidak lagi diperlukan.",
+        "Gunakan logger aplikasi (atau `console.warn`/`console.error` bila diizinkan konfigurasi ESLint)."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "console.log(hasil);\nreturn hasil;",
+          "after": "return hasil;"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-console"],
+      "severityHint": "warning",
+      "tags": ["debug", "cleanup"]
+    },
+    {
+      "id": "javascript.eslint.prefer-const",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "prefer-const",
+      "match": {
+        "type": "regex",
+        "pattern": "'(.+)' is never reassigned",
+        "caseSensitive": false
+      },
+      "title": "Gunakan const untuk variabel yang tidak berubah",
+      "simpleExplanation": "Variabel ini ditulis dengan `let`, tetapi nilainya tidak pernah diganti ulang. Memakai `const` membuat kode lebih aman dan mudah dibaca.",
+      "technicalExplanation": "ESLint rule `prefer-const` menyarankan deklarasi `const` bagi binding `let` yang tidak pernah mengalami reassignment setelah inisialisasi.",
+      "possibleCauses": [
+        "Menulis semua variabel dengan `let` meskipun tidak diubah ulang."
+      ],
+      "solutions": [
+        "Ubah `let` menjadi `const` jika variabel tersebut tidak di-assign ulang."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "let pajak = 0.11;\nconst total = harga * pajak;",
+          "after": "const pajak = 0.11;\nconst total = harga * pajak;"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/prefer-const"],
+      "severityHint": "warning",
+      "tags": ["const", "style"]
+    },
+    {
+      "id": "javascript.eslint.no-use-before-define",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-use-before-define",
+      "match": {
+        "type": "regex",
+        "pattern": "'(.+)' was used before it was defined",
+        "caseSensitive": false
+      },
+      "title": "Variabel atau fungsi dipakai sebelum dibuat",
+      "simpleExplanation": "Kamu memanggil variabel atau fungsi di baris yang lebih atas daripada baris tempat variabel/fungsi tersebut dideklarasikan.",
+      "technicalExplanation": "ESLint rule `no-use-before-define` mencegah penggunaan identifier sebelum deklarasinya untuk menghindari bug Temporal Dead Zone (TDZ) pada `let`/`const` dan alur baca kode yang membingungkan.",
+      "possibleCauses": [
+        "Memanggil fungsi arrow (`const fn = () => {}`) sebelum baris deklarasinya.",
+        "Mengakses variabel `let`/`const` di atas baris inisialisasinya."
+      ],
+      "solutions": [
+        "Pindahkan deklarasi variabel atau fungsi ke atas baris tempat ia dipakai.",
+        "Gunakan `function namaFungsi() {}` bila memang perlu dipanggil sebelum baris deklarasi (hoisting)."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "console.log(pesan);\nconst pesan = 'Halo';",
+          "after": "const pesan = 'Halo';\nconsole.log(pesan);"
+        }
+      ],
+      "references": [
+        "https://eslint.org/docs/latest/rules/no-use-before-define"
+      ],
+      "severityHint": "error",
+      "tags": ["scope", "hoisting", "tdz"]
+    }
+  ]
+}

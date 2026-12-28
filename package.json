@@ -1,0 +1,105 @@
+{
+  "name": "errornesia",
+  "displayName": "ErrorNesia",
+  "description": "Penjelasan error pemrograman JavaScript, TypeScript, dan React dalam Bahasa Indonesia langsung di VS Code.",
+  "version": "0.1.0",
+  "publisher": "errornesia",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "errornesia.explainCurrentDiagnostic",
+        "title": "ErrorNesia: Jelaskan Error di Baris Ini"
+      },
+      {
+        "command": "errornesia.reloadPacks",
+        "title": "ErrorNesia: Muat Ulang Knowledge Packs"
+      }
+    ],
+    "configuration": {
+      "title": "ErrorNesia",
+      "properties": {
+        "errornesia.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Aktifkan atau nonaktifkan ErrorNesia."
+        },
+        "errornesia.displayMode": {
+          "type": "string",
+          "enum": [
+            "panel",
+            "hover",
+            "both"
+          ],
+          "default": "both",
+          "description": "Mode tampilan penjelasan error di VS Code."
+        },
+        "errornesia.enabledPacks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "javascript",
+            "typescript",
+            "react"
+          ],
+          "description": "Daftar knowledge pack yang diaktifkan."
+        },
+        "errornesia.locale": {
+          "type": "string",
+          "default": "id",
+          "description": "Kode bahasa penjelasan error (MVP: id)."
+        },
+        "errornesia.showTechnicalDetails": {
+          "type": "boolean",
+          "default": true,
+          "description": "Tampilkan penjelasan teknis selain penjelasan sederhana."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "validate:packs": "tsx scripts/validasi-pack.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.90.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.23.1": true,
+    "esbuild@0.28.2": true,
+    "esbuild@0.21.5": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Pandi-rgb/Errornesia"
+  },
+  "license": "MIT"
+}

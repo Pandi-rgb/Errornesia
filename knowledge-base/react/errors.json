@@ -1,0 +1,343 @@
+{
+  "packId": "react",
+  "locale": "id",
+  "errors": [
+    {
+      "id": "react.eslint.rules-of-hooks",
+      "pack": "react",
+      "category": "library",
+      "source": "eslint",
+      "code": "react-hooks/rules-of-hooks",
+      "match": {
+        "type": "substring",
+        "pattern": "React Hook",
+        "caseSensitive": false
+      },
+      "title": "Hook React dipanggil di tempat yang tidak semestinya",
+      "simpleExplanation": "Hook React (seperti `useState` atau `useEffect`) harus selalu dipanggil di bagian paling atas komponen, bukan di dalam `if`, loop, atau fungsi biasa.",
+      "technicalExplanation": "React bergantung pada urutan pemanggilan Hook yang konsisten di setiap render. Pemanggilan kondisional atau di luar fungsi komponen/custom hook melanggar Rules of Hooks.",
+      "possibleCauses": [
+        "Memanggil `useState` atau `useEffect` di dalam blok `if` atau `for`.",
+        "Memanggil Hook di dalam event handler atau fungsi JavaScript biasa."
+      ],
+      "solutions": [
+        "Pindahkan pemanggilan Hook ke top-level fungsi komponen atau custom hook.",
+        "Letakkan kondisi `if` di dalam Hook (mis. di dalam callback `useEffect`)."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "if (isReady) {\n  const [count, setCount] = useState(0);\n}",
+          "after": "const [count, setCount] = useState(0);\nif (isReady) {\n  // gunakan count di sini\n}"
+        }
+      ],
+      "references": ["https://react.dev/reference/rules/rules-of-hooks"],
+      "severityHint": "error",
+      "tags": ["hooks", "react"]
+    },
+    {
+      "id": "react.ts.2604",
+      "pack": "react",
+      "category": "library",
+      "source": "ts",
+      "code": 2604,
+      "match": {
+        "type": "substring",
+        "pattern": "JSX element type",
+        "caseSensitive": false
+      },
+      "title": "Tipe komponen tidak valid untuk dirender sebagai JSX",
+      "simpleExplanation": "Nilai yang kamu pakai sebagai tag komponen `<NamaKomponen />` ternyata bukan komponen React yang valid.",
+      "technicalExplanation": "TypeScript menolak elemen JSX karena ekspresi komponen tidak memiliki call signature atau construct signature yang menghasilkan ReactElement.",
+      "possibleCauses": [
+        "Salah menggunakan default import vs named import pada komponen.",
+        "Komponen yang diimpor bernilai `undefined` atau berupa objek, bukan fungsi/kelas komponen."
+      ],
+      "solutions": [
+        "Periksa cara ekspor dan impor komponen (`export default` vs `export function`).",
+        "Pastikan nama komponen diawali huruf kapital dan mengembalikan JSX."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "import Header from './Header'; // padahal named export\nexport default () => <Header />;",
+          "after": "import { Header } from './Header';\nexport default () => <Header />;"
+        }
+      ],
+      "references": [
+        "https://react.dev/learn/importing-and-exporting-components"
+      ],
+      "severityHint": "error",
+      "tags": ["jsx", "import", "component"]
+    },
+    {
+      "id": "react.eslint.exhaustive-deps",
+      "pack": "react",
+      "category": "library",
+      "source": "eslint",
+      "code": "react-hooks/exhaustive-deps",
+      "match": {
+        "type": "substring",
+        "pattern": "missing dependency",
+        "caseSensitive": false
+      },
+      "title": "Ada dependency yang kurang di useEffect / useCallback / useMemo",
+      "simpleExplanation": "Di dalam `useEffect` (atau hook lain yang punya array `[]`), kamu memakai variabel/fungsi luar yang belum dimasukkan ke daftar dependency.",
+      "technicalExplanation": "ESLint rule `react-hooks/exhaustive-deps` mendeteksi nilai reaktif (props/state/variabel lokal) yang direferensikan di dalam callback Hook tetapi tidak tercantum di dependency array, sehingga berisiko memicu stale closure.",
+      "possibleCauses": [
+        "Memakai state, props, atau fungsi lokal di dalam `useEffect` tapi membiarkan array dependency kosong `[]`.",
+        "Lupa menambahkan variabel yang baru dipakai setelah mengedit isi `useEffect`."
+      ],
+      "solutions": [
+        "Tambahkan variabel atau fungsi yang diminta ke dalam array dependency.",
+        "Jika fungsi ikut menyebabkan efek berjalan terus-menerus, pindahkan definisi fungsi ke dalam `useEffect` atau bungkus dengan `useCallback`."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "useEffect(() => {\n  console.log(userId);\n}, []);",
+          "after": "useEffect(() => {\n  console.log(userId);\n}, [userId]);"
+        }
+      ],
+      "references": [
+        "https://react.dev/reference/react/useEffect#specifying-reactive-dependencies"
+      ],
+      "severityHint": "warning",
+      "tags": ["hooks", "useeffect", "deps"]
+    },
+    {
+      "id": "react.eslint.jsx-key",
+      "pack": "react",
+      "category": "library",
+      "source": "eslint",
+      "code": "react/jsx-key",
+      "match": {
+        "type": "substring",
+        "pattern": "Missing \"key\" prop",
+        "caseSensitive": false
+      },
+      "title": "Prop key belum dipasang pada elemen list (.map)",
+      "simpleExplanation": "Setiap elemen yang dirender berulang kali lewat `.map()` wajib diberi prop `key` yang unik agar React bisa melacak item mana yang berubah.",
+      "technicalExplanation": "ESLint rule `react/jsx-key` memastikan elemen root di dalam iterator JSX memiliki atribut `key` untuk menjaga kestabilan proses reconciliation React.",
+      "possibleCauses": [
+        "Merender elemen dari array `.map()` tanpa menuliskan atribut `key={...}`.",
+        "Meletakkan `key` di elemen anak, bukan di elemen terluar yang dikembalikan oleh `.map()`."
+      ],
+      "solutions": [
+        "Tambahkan `key={item.id}` pada elemen terluar di dalam `.map()`.",
+        "Hindari memakai `index` sebagai key jika urutan item bisa berubah atau dihapus."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "items.map((item) => <li>{item.nama}</li>)",
+          "after": "items.map((item) => <li key={item.id}>{item.nama}</li>)"
+        }
+      ],
+      "references": [
+        "https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key"
+      ],
+      "severityHint": "warning",
+      "tags": ["jsx", "list", "key"]
+    },
+    {
+      "id": "react.eslint.no-unescaped-entities",
+      "pack": "react",
+      "category": "library",
+      "source": "eslint",
+      "code": "react/no-unescaped-entities",
+      "match": {
+        "type": "substring",
+        "pattern": "can be escaped with",
+        "caseSensitive": false
+      },
+      "title": "Tanda kutip atau simbol khusus perlu di-escape di JSX",
+      "simpleExplanation": "Di dalam teks JSX, karakter seperti tanda kutip (`\"`, `'`) atau kurung sudut (`>`) sebaiknya ditulis menggunakan HTML entity atau dibungkus ekspresi string.",
+      "technicalExplanation": "ESLint rule `react/no-unescaped-entities` menandai karakter literal yang rawan salah dibaca sebagai sintaks JSX atau teks yang tidak ter-escape.",
+      "possibleCauses": [
+        "Menulis tanda petik tunggal atau ganda langsung di dalam tag seperti `<p>It's OK</p>`."
+      ],
+      "solutions": [
+        "Gunakan HTML entity seperti `&apos;` untuk `'` atau `&quot;` untuk `\"`.",
+        "Atau bungkus teks dengan kurung kurawal string: `{\"It's OK\"}`."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "<p>Don't worry</p>",
+          "after": "<p>Don&apos;t worry</p>"
+        }
+      ],
+      "references": ["https://react.dev/learn/writing-markup-with-jsx"],
+      "severityHint": "warning",
+      "tags": ["jsx", "syntax", "escape"]
+    },
+    {
+      "id": "react.ts.2786",
+      "pack": "react",
+      "category": "library",
+      "source": "ts",
+      "code": 2786,
+      "match": {
+        "type": "substring",
+        "pattern": "cannot be used as a JSX component",
+        "caseSensitive": false
+      },
+      "title": "Fungsi tidak bisa dipakai sebagai komponen JSX",
+      "simpleExplanation": "Tipe nilai yang dikembalikan oleh fungsi komponen ini tidak cocok untuk dirender sebagai tag JSX di React.",
+      "technicalExplanation": "TypeScript menolak penggunaan identifier sebagai komponen JSX karena return type-nya (mis. `void` atau objek biasa) tidak kompatibel dengan `ReactNode` / `ReactElement | null`.",
+      "possibleCauses": [
+        "Komponen lupa menuliskan `return` sebelum JSX.",
+        "Fungsi mengembalikan nilai yang tidak bisa dirender React (misalnya objek biasa).",
+        "Ketidaksesuaian versi `@types/react` di proyek."
+      ],
+      "solutions": [
+        "Pastikan komponen selalu me-`return` JSX, `string`, `number`, atau `null`.",
+        "Periksa tidak ada konflik versi `@types/react` pada `package.json`."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "function Tombol() {\n  <button>Klik</button>;\n}",
+          "after": "function Tombol() {\n  return <button>Klik</button>;\n}"
+        }
+      ],
+      "references": ["https://react.dev/learn/your-first-component"],
+      "severityHint": "error",
+      "tags": ["jsx", "tsx", "component"]
+    },
+    {
+      "id": "react.ts.2322-jsx-props",
+      "pack": "react",
+      "category": "library",
+      "source": "ts",
+      "code": 2322,
+      "match": {
+        "type": "regex",
+        "pattern": "is not assignable to type 'IntrinsicAttributes",
+        "caseSensitive": false
+      },
+      "title": "Prop yang dikirim ke komponen tidak dikenali",
+      "simpleExplanation": "Kamu mengirim prop ke sebuah komponen React, padahal komponen tersebut tidak mendefinisikan prop dengan nama itu.",
+      "technicalExplanation": "Pemeriksaan tipe JSX gagal karena objek props yang diberikan mengandung properti berlebih (*excess property*) yang tidak ada pada tipe `IntrinsicAttributes & Props` komponen target.",
+      "possibleCauses": [
+        "Salah ketik nama prop (mis. `titel` padahal `title`).",
+        "Lupa menambahkan prop baru tersebut ke interface `Props` komponen."
+      ],
+      "solutions": [
+        "Periksa ejaan nama prop yang dikirim.",
+        "Tambahkan prop tersebut ke definisi `type`/`interface` props pada komponen terkait."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "<Kartu judul=\"Promo\" /> // props yang diminta adalah `title`",
+          "after": "<Kartu title=\"Promo\" />"
+        }
+      ],
+      "references": ["https://react.dev/learn/passing-props-to-a-component"],
+      "severityHint": "error",
+      "tags": ["jsx", "props", "typescript"]
+    },
+    {
+      "id": "react.ts.2657",
+      "pack": "react",
+      "category": "library",
+      "source": "ts",
+      "code": 2657,
+      "match": {
+        "type": "substring",
+        "pattern": "JSX expressions must have one parent element",
+        "caseSensitive": false
+      },
+      "title": "JSX harus dibungkus satu elemen induk",
+      "simpleExplanation": "Sebuah komponen atau `return` di React tidak bisa mengembalikan dua tag HTML/JSX yang sejajar tanpa satu pembungkus di luarnya.",
+      "technicalExplanation": "Ekspresi JSX pada akhirnya dikompilasi menjadi satu pemanggilan fungsi elemen (`React.createElement` / `jsx`), sehingga wajib memiliki tepat satu root node.",
+      "possibleCauses": [
+        "Me-`return` dua elemen seperti `<h1>` dan `<p>` secara berdampingan tanpa `<div>` atau Fragment `<>...</>`."
+      ],
+      "solutions": [
+        "Bungkus elemen-elemen tersebut dengan React Fragment `<> ... </>` (tanpa menambah tag DOM ekstra).",
+        "Atau bungkus dengan elemen HTML seperti `<div>...</div>` bila memang perlu container."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "return (\n  <h1>Judul</h1>\n  <p>Isi paragraf</p>\n);",
+          "after": "return (\n  <>\n    <h1>Judul</h1>\n    <p>Isi paragraf</p>\n  </>\n);"
+        }
+      ],
+      "references": [
+        "https://react.dev/learn/writing-markup-with-jsx#1-return-a-single-root-element"
+      ],
+      "severityHint": "error",
+      "tags": ["jsx", "fragment", "syntax"]
+    },
+    {
+      "id": "react.ts.17004",
+      "pack": "react",
+      "category": "library",
+      "source": "ts",
+      "code": 17004,
+      "match": {
+        "type": "substring",
+        "pattern": "Cannot use JSX unless the '--jsx' flag is provided",
+        "caseSensitive": false
+      },
+      "title": "Pengaturan jsx belum diaktifkan di tsconfig.json",
+      "simpleExplanation": "Kamu menulis sintaks tag JSX (`<div>...</div>`) di file `.tsx`/`.jsx`, tetapi TypeScript belum diberi tahu cara mengompilasi JSX tersebut.",
+      "technicalExplanation": "Compiler option `jsx` di `tsconfig.json` belum diatur (mis. ke `\"react-jsx\"`).",
+      "possibleCauses": [
+        "File baru dibuat tanpa `tsconfig.json` yang mendukung JSX.",
+        "Opsi `\"jsx\"` belum ditambahkan atau terhapus dari `compilerOptions`."
+      ],
+      "solutions": [
+        "Tambahkan `\"jsx\": \"react-jsx\"` di bagian `compilerOptions` pada `tsconfig.json`.",
+        "Restart TypeScript Server di VS Code (`Ctrl+Shift+P` → `TypeScript: Restart TS Server`)."
+      ],
+      "examples": [
+        {
+          "language": "json",
+          "before": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\"\n  }\n}",
+          "after": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"jsx\": \"react-jsx\"\n  }\n}"
+        }
+      ],
+      "references": ["https://www.typescriptlang.org/tsconfig#jsx"],
+      "severityHint": "error",
+      "tags": ["tsconfig", "jsx", "setup"]
+    },
+    {
+      "id": "react.eslint.no-children-prop",
+      "pack": "react",
+      "category": "library",
+      "source": "eslint",
+      "code": "react/no-children-prop",
+      "match": {
+        "type": "substring",
+        "pattern": "Do not pass children as props",
+        "caseSensitive": false
+      },
+      "title": "Jangan kirim children sebagai atribut prop",
+      "simpleExplanation": "Di React, isi elemen (`children`) sebaiknya ditaruh di antara tag buka dan tag tutup komponen, bukan ditulis sebagai prop `children={...}`.",
+      "technicalExplanation": "ESLint rule `react/no-children-prop` merekomendasikan penulisan nested JSX yang lebih idiomatis dan mudah dibaca dibandingkan mengoper `children` secara eksplisit sebagai atribut.",
+      "possibleCauses": [
+        "Menulis `<Button children=\"Simpan\" />` alih-alih `<Button>Simpan</Button>`."
+      ],
+      "solutions": [
+        "Pindahkan nilai `children` ke dalam tag buka dan tutup komponen."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "<Button children=\"Simpan\" />",
+          "after": "<Button>Simpan</Button>"
+        }
+      ],
+      "references": [
+        "https://react.dev/learn/passing-props-to-a-component#passing-jsx-as-children"
+      ],
+      "severityHint": "warning",
+      "tags": ["jsx", "children", "style"]
+    }
+  ]
+}

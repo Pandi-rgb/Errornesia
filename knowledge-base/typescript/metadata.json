@@ -1,0 +1,12 @@
+{
+  "id": "typescript",
+  "name": "TypeScript",
+  "category": "language",
+  "locale": "id",
+  "version": "0.1.0",
+  "description": "Penjelasan error dan diagnostic umum TypeScript (TS/TSX).",
+  "appliesToLanguages": ["typescript", "typescriptreact"],
+  "sourceHints": ["ts"],
+  "maintainers": ["maintainer"],
+  "references": ["https://www.typescriptlang.org/docs/"]
+}

@@ -1,0 +1,359 @@
+{
+  "packId": "typescript",
+  "locale": "id",
+  "errors": [
+    {
+      "id": "typescript.ts.2322",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2322,
+      "match": {
+        "type": "regex",
+        "pattern": "Type '(.+)' is not assignable to type '(.+)'",
+        "caseSensitive": false
+      },
+      "title": "Tipe data tidak cocok saat pengisian nilai",
+      "simpleExplanation": "Kamu mencoba memasukkan nilai dengan tipe data yang berbeda dari tipe yang diharapkan.",
+      "technicalExplanation": "Pemeriksa tipe TypeScript gagal memvalidasi assignability karena tipe sumber tidak memenuhi kontrak struktural dari tipe target.",
+      "possibleCauses": [
+        "Variabel bertipe `number` diberi nilai `string` (atau sebaliknya).",
+        "Properti wajib pada `interface` atau `type` belum diisi atau salah tipe."
+      ],
+      "solutions": [
+        "Sesuaikan nilai yang diberikan dengan tipe target.",
+        "Konversi tipe secara eksplisit atau perbarui definisi tipe bila lebih dari satu tipe valid."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "const umur: number = \"20\";",
+          "after": "const umur: number = 20;"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      ],
+      "severityHint": "error",
+      "tags": ["types", "assignment"]
+    },
+    {
+      "id": "typescript.ts.2339",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2339,
+      "match": {
+        "type": "regex",
+        "pattern": "Property '(.+)' does not exist on type '(.+)'",
+        "caseSensitive": false
+      },
+      "title": "Properti tidak ditemukan pada tipe data",
+      "simpleExplanation": "Kamu mengakses properti yang tidak ada di dalam definisi objek atau tipe data tersebut.",
+      "technicalExplanation": "TypeScript tidak menemukan deklarasi anggota yang diminta pada tipe yang sedang diperiksa.",
+      "possibleCauses": [
+        "Salah ketik nama properti.",
+        "Properti belum ditambahkan ke `interface` atau `type`.",
+        "Tipe objek masih terlalu umum atau berbentuk union yang belum dipersempit."
+      ],
+      "solutions": [
+        "Periksa ejaan nama properti.",
+        "Tambahkan properti ke definisi `interface`/`type` atau lakukan type narrowing terlebih dahulu."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "interface User { name: string }\nconst u: User = { name: 'Ayu' };\nconsole.log(u.email);",
+          "after": "interface User { name: string; email?: string }\nconst u: User = { name: 'Ayu' };\nconsole.log(u.email);"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      ],
+      "severityHint": "error",
+      "tags": ["types", "property"]
+    },
+    {
+      "id": "typescript.ts.2304",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2304,
+      "match": {
+        "type": "regex",
+        "pattern": "Cannot find name '(.+)'",
+        "caseSensitive": false
+      },
+      "title": "Nama variabel, fungsi, atau tipe tidak ditemukan",
+      "simpleExplanation": "TypeScript tidak mengenali nama yang kamu tulis karena belum pernah dideklarasikan, salah ketik, atau belum diimpor.",
+      "technicalExplanation": "Resolver identifier TypeScript gagal menemukan deklarasi nilai maupun tipe dengan nama tersebut di dalam scope aktif maupun deklarasi global.",
+      "possibleCauses": [
+        "Ada salah ketik (typo) pada nama variabel, fungsi, atau tipe.",
+        "Lupa mengimpor fungsi, komponen, atau `type`/`interface` dari file lain.",
+        "Tipe global (mis. `@types/node`) belum terpasang."
+      ],
+      "solutions": [
+        "Periksa ejaan nama identifier yang dipakai.",
+        "Tambahkan deklarasi atau `import` yang diperlukan di bagian atas file.",
+        "Pasang paket deklarasi tipe `@types/...` bila berasal dari library eksternal."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "console.log(totalHarga);",
+          "after": "const totalHarga = 50000;\nconsole.log(totalHarga);"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+      ],
+      "severityHint": "error",
+      "tags": ["scope", "import", "identifier"]
+    },
+    {
+      "id": "typescript.ts.2307",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2307,
+      "match": {
+        "type": "regex",
+        "pattern": "Cannot find module '(.+)'",
+        "caseSensitive": false
+      },
+      "title": "Modul atau file import tidak ditemukan",
+      "simpleExplanation": "Path file atau nama paket yang kamu `import` tidak bisa ditemukan oleh TypeScript.",
+      "technicalExplanation": "Resolusi modul TypeScript gagal menemukan file sumber maupun file deklarasi `.d.ts` sesuai strategi `moduleResolution` pada `tsconfig.json`.",
+      "possibleCauses": [
+        "Path relatif salah (mis. kurang `./` atau salah jumlah `../`).",
+        "Paket npm belum di-install.",
+        "Library JavaScript tidak memiliki file deklarasi tipe bawaan."
+      ],
+      "solutions": [
+        "Periksa ulang path relatif dan huruf besar/kecil nama file.",
+        "Jalankan `npm install <nama-paket>` bila modul berasal dari npm.",
+        "Pasang `@types/<nama-paket>` jika paket tersebut tidak menyertakan tipe TypeScript."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "import { hitung } from './utlis';",
+          "after": "import { hitung } from './utils';"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/modules/theory.html"
+      ],
+      "severityHint": "error",
+      "tags": ["module", "import"]
+    },
+    {
+      "id": "typescript.ts.2345",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2345,
+      "match": {
+        "type": "regex",
+        "pattern": "Argument of type '(.+)' is not assignable to parameter of type '(.+)'",
+        "caseSensitive": false
+      },
+      "title": "Tipe argumen tidak cocok dengan parameter fungsi",
+      "simpleExplanation": "Nilai yang kamu kirim ke dalam fungsi punya tipe data yang berbeda dari yang diminta oleh parameter fungsi tersebut.",
+      "technicalExplanation": "Pemeriksaan tipe saat pemanggilan fungsi gagal karena tipe argumen tidak assignable ke tipe parameter pada signature fungsi.",
+      "possibleCauses": [
+        "Urutan argumen saat memanggil fungsi tertukar.",
+        "Mengirim `string | undefined` ke parameter yang wajib `string`."
+      ],
+      "solutions": [
+        "Periksa definisi parameter fungsi dan sesuaikan nilai/urutan argumen yang dikirim.",
+        "Pastikan nilai tidak `undefined` sebelum dikirim (mis. pakai pengecekan `if` atau nilai default)."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "function kaliDua(angka: number) { return angka * 2; }\nkaliDua('10');",
+          "after": "function kaliDua(angka: number) { return angka * 2; }\nkaliDua(10);"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+      ],
+      "severityHint": "error",
+      "tags": ["function", "parameter", "types"]
+    },
+    {
+      "id": "typescript.ts.2531",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2531,
+      "match": {
+        "type": "substring",
+        "pattern": "Object is possibly 'null'",
+        "caseSensitive": false
+      },
+      "title": "Objek mungkin bernilai null",
+      "simpleExplanation": "Kamu langsung mengakses properti atau method dari sebuah nilai yang bisa saja kosong (`null`), misalnya elemen HTML dari `document.querySelector`.",
+      "technicalExplanation": "Saat `strictNullChecks` aktif, TypeScript mencegah dereference pada tipe yang menyertakan `null` tanpa narrowing terlebih dahulu.",
+      "possibleCauses": [
+        "Hasil `document.getElementById` atau `querySelector` tidak selalu ditemukan di DOM.",
+        "Data state atau API belum terisi dan diinisialisasi dengan `null`."
+      ],
+      "solutions": [
+        "Gunakan pengecekan `if (objek)` sebelum mengakses propertinya.",
+        "Gunakan optional chaining (`objek?.properti`) jika ingin aman saat bernilai `null`."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "const el = document.getElementById('app');\nel.innerHTML = 'Halo';",
+          "after": "const el = document.getElementById('app');\nif (el) {\n  el.innerHTML = 'Halo';\n}"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#null-and-undefined"
+      ],
+      "severityHint": "error",
+      "tags": ["null", "strict-null-checks"]
+    },
+    {
+      "id": "typescript.ts.2532",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2532,
+      "match": {
+        "type": "substring",
+        "pattern": "Object is possibly 'undefined'",
+        "caseSensitive": false
+      },
+      "title": "Objek mungkin bernilai undefined",
+      "simpleExplanation": "Nilai yang ingin kamu pakai bisa saja `undefined` (belum ada isinya), sehingga berbahaya kalau langsung diakses propertinya.",
+      "technicalExplanation": "Dengan `strictNullChecks` aktif, TypeScript menolak akses properti/method pada tipe union yang mengandung `undefined` sebelum dilakukan narrowing.",
+      "possibleCauses": [
+        "Mengakses properti opsional (`prop?: string`).",
+        "Hasil `array.find(...)` bisa mengembalikan `undefined` jika item tidak ketemu."
+      ],
+      "solutions": [
+        "Tambahkan pengecekan `if (nilai !== undefined)` atau `if (nilai)`.",
+        "Gunakan optional chaining (`nilai?.nama`) atau nilai fallback (`nilai ?? 'default'`)."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "const list = [{ nama: 'Ayu' }];\nconst ketemu = list.find((u) => u.nama === 'Budi');\nconsole.log(ketemu.nama);",
+          "after": "const list = [{ nama: 'Ayu' }];\nconst ketemu = list.find((u) => u.nama === 'Budi');\nconsole.log(ketemu?.nama ?? 'Tidak ditemukan');"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      ],
+      "severityHint": "error",
+      "tags": ["undefined", "strict-null-checks"]
+    },
+    {
+      "id": "typescript.ts.2554",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2554,
+      "match": {
+        "type": "regex",
+        "pattern": "Expected (\\d+) arguments, but got (\\d+)",
+        "caseSensitive": false
+      },
+      "title": "Jumlah argumen fungsi tidak sesuai",
+      "simpleExplanation": "Kamu memanggil fungsi dengan jumlah nilai yang kurang atau lebih banyak daripada yang didefinisikan pada fungsi tersebut.",
+      "technicalExplanation": "Arity pemanggilan fungsi tidak cocok dengan jumlah parameter wajib pada signature fungsi yang dituju.",
+      "possibleCauses": [
+        "Ada parameter wajib yang lupa dikirim.",
+        "Menambahkan argumen ekstra yang tidak diterima oleh fungsi."
+      ],
+      "solutions": [
+        "Periksa definisi fungsi dan sesuaikan jumlah argumen saat memanggilnya.",
+        "Jika sebuah parameter memang tidak selalu wajib, tandai sebagai opsional (`param?: tipe`)."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "function sapa(nama: string, kota: string) {\n  return `Halo ${nama} dari ${kota}`;\n}\nsapa('Dina');",
+          "after": "function sapa(nama: string, kota: string) {\n  return `Halo ${nama} dari ${kota}`;\n}\nsapa('Dina', 'Denpasar');"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/functions.html#optional-parameters"
+      ],
+      "severityHint": "error",
+      "tags": ["function", "arguments"]
+    },
+    {
+      "id": "typescript.ts.2741",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2741,
+      "match": {
+        "type": "regex",
+        "pattern": "Property '(.+)' is missing in type '(.+)' but required in type '(.+)'",
+        "caseSensitive": false
+      },
+      "title": "Ada properti wajib yang belum diisi",
+      "simpleExplanation": "Objek (atau props komponen) yang kamu tulis masih kurang satu properti wajib yang diminta oleh tipe datanya.",
+      "technicalExplanation": "Struktur tipe sumber tidak memiliki properti non-opsional yang disyaratkan oleh `interface` atau `type` target.",
+      "possibleCauses": [
+        "Lupa menuliskan field wajib saat membuat objek.",
+        "Salah ketik nama properti sehingga dianggap tidak ada."
+      ],
+      "solutions": [
+        "Tambahkan properti yang diminta pada objek atau props.",
+        "Jika properti tersebut memang tidak harus selalu ada, tambahkan `?` pada definisi tipenya."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "interface Produk { nama: string; harga: number }\nconst item: Produk = { nama: 'Kopi' };",
+          "after": "interface Produk { nama: string; harga: number }\nconst item: Produk = { nama: 'Kopi', harga: 15000 };"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+      ],
+      "severityHint": "error",
+      "tags": ["object", "interface", "required"]
+    },
+    {
+      "id": "typescript.ts.7006",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 7006,
+      "match": {
+        "type": "regex",
+        "pattern": "Parameter '(.+)' implicitly has an 'any' type",
+        "caseSensitive": false
+      },
+      "title": "Parameter fungsi belum diberi tipe data",
+      "simpleExplanation": "TypeScript tidak bisa menebak tipe data dari parameter fungsi tersebut, jadi ia meminta kamu menuliskannya secara eksplisit.",
+      "technicalExplanation": "Aturan `noImplicitAny` aktif sehingga parameter tanpa anotasi tipe dan tanpa konteks inferensi otomatis dianggap error.",
+      "possibleCauses": [
+        "Membuat fungsi baru tanpa menuliskan tipe pada parameternya.",
+        "Callback dilepas dari konteks pemanggilan sehingga tipe parameternya tidak terinferensi."
+      ],
+      "solutions": [
+        "Tambahkan anotasi tipe pada parameter, misalnya `(nama: string)`.",
+        "Gunakan tipe spesifik sesuai data yang diharapkan daripada `any`."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "function halo(nama) {\n  return `Halo ${nama}`;\n}",
+          "after": "function halo(nama: string) {\n  return `Halo ${nama}`;\n}"
+        }
+      ],
+      "references": ["https://www.typescriptlang.org/tsconfig#noImplicitAny"],
+      "severityHint": "error",
+      "tags": ["types", "implicit-any", "parameter"]
+    }
+  ]
+}
