@@ -1,93 +1,30 @@
 # ErrorNesia
 
-> **ErrorNesia** is a community-driven programming error explanation platform that helps developers understand code diagnostics in Bahasa Indonesia.
+Pahami pesan error **JavaScript**, **TypeScript**, dan **React** langsung di Visual Studio Code dalam **Bahasa Indonesia** — cepat, ringkas, dan bisa dipakai secara offline.
 
-ErrorNesia adalah ekstensi **Visual Studio Code** yang memisahkan **ErrorNesia Core** (dikembangkan dan dikelola langsung oleh maintainer) dari **Knowledge Packs** (kumpulan penjelasan error berstandar JSON yang dapat diperluas oleh komunitas).
+## Fitur Utama
 
-## Fokus Saat Ini (MVP)
+- **Penjelasan Ramah Pemula + Teknis**: Setiap error dilengkapi penjelasan sederhana, penjelasan teknis, kemungkinan penyebab, solusi, contoh kode _sebelum/sesudah_, dan tautan referensi resmi.
+- **Hover Cepat di Editor**: Arahkan kursor ke garis error untuk melihat ringkasan dan solusi cepat tanpa membuka panel.
+- **Panel Penjelasan Lengkap**: Buka detail lengkap di panel samping langsung dari posisi kursor.
+- **100% Lokal & Offline**: Tidak mengirim kode atau pesan error kamu ke server eksternal.
+- **Usulkan Error Baru**: Jika error belum terdaftar, tombol **Usulkan Penjelasan di GitHub** otomatis menyiapkan detail diagnostic untuk dikirim sebagai Issue.
 
-Pada tahap saat ini, **ErrorNesia Core** difokuskan untuk mendukung ekosistem:
+## Cakupan Saat Ini (v0.1.1)
 
-- **JavaScript** (JS / JSX)
-- **TypeScript** (TS / TSX)
-- **React** (React & JSX/TSX diagnostics)
+Saat ini tersedia **30 aturan error** yang paling sering ditemui:
 
-Format knowledge pack tetap dibuat terstandar agar setelah fondasi Core stabil, dukungan untuk bahasa atau framework lain (seperti PHP, Laravel, Python, atau C++) dapat ditambahkan di tahap berikutnya melalui knowledge pack—tanpa perlu membuat core baru.
+| Ekosistem      | Cakupan           | Jumlah Aturan | Sumber Diagnostic |
+| -------------- | ----------------- | ------------- | ----------------- |
+| **JavaScript** | JS / JSX          | 10 aturan     | `eslint`, `ts`    |
+| **TypeScript** | TS / TSX          | 10 aturan     | `ts`              |
+| **React**      | JSX / TSX / Hooks | 10 aturan     | `eslint`, `ts`    |
 
-## Tata Kelola Pengembangan
+## Cara Menggunakan
 
-- **ErrorNesia Core** — Dikelola secara terpusat oleh maintainer. Kontributor **tidak membuat core baru** dan tidak diminta mengubah arsitektur inti.
-- **Knowledge Packs** — Kontributor komunitas melanjutkan dan memperkaya daftar error, penjelasan, serta contoh perbaikan di atas core dan schema yang sudah tersedia.
-
-## Struktur Repositori
-
-```text
-errornesia/
-├── src/                           # ErrorNesia Core (dikelola maintainer)
-│   ├── extension.ts               # Entry point ekstensi VS Code
-│   ├── core/
-│   │   ├── diagnosticListener.ts  # Membaca VS Code Diagnostics API
-│   │   ├── matcher.ts             # Engine pencocokan berbasis aturan lokal
-│   │   ├── packLoader.ts          # Memuat & mengindeks knowledge packs
-│   │   └── types.ts               # Tipe TypeScript untuk schema universal
-│   └── ui/
-│       ├── explanationPanel.ts    # Webview / side panel penjelasan
-│       └── hoverProvider.ts       # Hover penjelasan ringkas di editor
-├── knowledge-base/                # Fokus kontribusi komunitas
-│   ├── javascript/
-│   │   ├── metadata.json
-│   │   └── errors.json
-│   ├── typescript/
-│   │   ├── metadata.json
-│   │   └── errors.json
-│   └── react/
-│       ├── metadata.json
-│       └── errors.json
-├── schemas/
-│   ├── metadata.schema.json       # JSON Schema validator metadata pack
-│   └── errors.schema.json         # JSON Schema validator daftar error
-├── scripts/
-│   └── validate-packs.ts          # Validator CLI untuk CI & kontributor
-├── .github/
-│   └── workflows/
-│       └── validate-knowledge.yml # Otomatisasi pemeriksaan PR
-├── docs/
-│   ├── prd.md
-│   ├── implementasi.md
-│   └── knowledge-pack-schema.md
-├── CONTRIBUTING.md
-├── package.json
-└── README.md
-```
-
-## Indeks Dokumentasi
-
-| File | Tujuan |
-| --- | --- |
-| `prd.md` | Kebutuhan produk, visi, batasan tata kelola Core, ruang lingkup MVP JS/TS/React, dan metrik keberhasilan. |
-| `implementasi.md` | Rencana teknis arsitektur Core JS/TS/React, matching engine, validator, dan roadmap fase. |
-| `ai-coding.md` | Panduan wajib dan batasan arsitektur untuk AI coding assistant. |
-| `knowledge-pack-schema.md` | Spesifikasi schema `metadata.json` dan `errors.json` beserta contoh. |
-| `CONTRIBUTING.md` | Panduan kontribusi komunitas untuk melanjutkan dan memperkaya knowledge pack. |
-
-## Prasyarat Pengembangan
-
-- Node.js 20 LTS atau lebih baru
-- npm atau pnpm
-- Visual Studio Code terbaru
-- TypeScript 5.x
-
-## Menjalankan Secara Lokal
-
-```bash
-npm install
-npm run validate:packs
-npm run build
-```
-
-Tekan `F5` di VS Code untuk menjalankan Extension Development Host.
-
-
-## Lisensi
-
-Proyek ini dirilis di bawah **Lisensi MIT**. Lihat file `LICENSE` untuk teks resmi lengkapnya.
+1. Buka file `.js`, `.jsx`, `.ts`, atau `.tsx` yang menampilkan error atau peringatan (garis merah/kuning).
+2. **Mode Hover**: Arahkan kursor ke garis error untuk melihat penjelasan singkat.
+3. **Mode Panel**: Letakkan kursor pada baris error, tekan `Ctrl+Shift+P` (`Cmd+Shift+P` di macOS), lalu pilih:
+   ```text
+   ErrorNesia: Jelaskan Error di Baris Ini
+   ```
