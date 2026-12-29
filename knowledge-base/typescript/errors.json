@@ -354,6 +354,43 @@
       "references": ["https://www.typescriptlang.org/tsconfig#noImplicitAny"],
       "severityHint": "error",
       "tags": ["types", "implicit-any", "parameter"]
+    },
+    {
+      "id": "typescript.ts.2839",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2839,
+      "match": {
+        "type": "regex",
+        "pattern": "This condition will always return 'false' since JavaScript compares objects by reference, not value\\.",
+        "caseSensitive": false
+      },
+      "title": "Perbandingan objek selalu menghasilkan false",
+      "simpleExplanation": "Kondisi ini selalu menghasilkan false karena JavaScript membandingkan objek berdasarkan referensinya, bukan berdasarkan isi atau nilai di dalamnya. Meskipun dua objek memiliki isi yang sama, keduanya tetap dianggap berbeda jika dibuat sebagai objek yang berbeda.",
+      "technicalExplanation": "JavaScript menggunakan perbandingan identitas referensi ketika operator kesetaraan seperti === digunakan untuk membandingkan objek. Dua objek yang memiliki struktur dan properti identik tetap dianggap tidak sama apabila keduanya memiliki referensi yang berbeda. TypeScript mendeteksi kondisi perbandingan objek yang secara statis diketahui akan selalu menghasilkan false.",
+      "possibleCauses": [
+        "Membandingkan dua objek literal secara langsung menggunakan operator === atau !==.",
+        "Menganggap dua objek dengan properti dan nilai yang sama sebagai objek yang identik.",
+        "Membuat objek baru di dalam kondisi perbandingan tanpa menyimpan atau menggunakan referensi objek sebelumnya."
+      ],
+      "solutions": [
+        "Jika ingin membandingkan isi objek, bandingkan properti yang diperlukan secara langsung.",
+        "Gunakan referensi objek yang sama apabila tujuan perbandingan adalah memeriksa apakah kedua variabel menunjuk ke objek yang sama.",
+        "Gunakan metode perbandingan mendalam (deep equality) dari library yang sesuai jika perlu membandingkan seluruh isi objek."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "const hasil = { nama: \"Pandi\" } === { nama: \"Pandi\" };\n\nconsole.log(hasil);",
+          "after": "const objekA = { nama: \"Pandi\" };\nconst objekB = { nama: \"Pandi\" };\n\nconst hasil = objekA.nama === objekB.nama;\n\nconsole.log(hasil);"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#comparing-two-values"
+      ],
+      "severityHint": "error",
+      "tags": ["objects", "reference-comparison", "equality", "typescript"]
     }
   ]
 }
