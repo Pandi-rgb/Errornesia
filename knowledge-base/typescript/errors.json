@@ -391,6 +391,461 @@
       ],
       "severityHint": "error",
       "tags": ["objects", "reference-comparison", "equality", "typescript"]
+    },
+    {
+      "id": "typescript.ts.18046",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 18046,
+      "match": {
+        "type": "regex",
+        "pattern": "'(.+)' is of type 'unknown'",
+        "caseSensitive": false
+      },
+      "title": "Nilai bertipe unknown langsung dipakai tanpa pengecekan",
+      "simpleExplanation": "Variabel bertipe `unknown` tidak boleh langsung diakses propertinya atau diperlakukan seperti tipe tertentu sebelum diperiksa tipenya terlebih dahulu.",
+      "technicalExplanation": "Tipe `unknown` bersifat type-safe top type sehingga operasi properti, pemanggilan, atau operator tertentu ditolak hingga dilakukan type narrowing atau type guard.",
+      "possibleCauses": [
+        "Menangkap error pada blok `catch (err)` (dengan `useUnknownInCatchVariables` aktif).",
+        "Menerima hasil `JSON.parse(...)` atau respons API yang belum divalidasi tipenya."
+      ],
+      "solutions": [
+        "Gunakan `typeof`, `instanceof`, atau type guard kustom sebelum mengakses properti.",
+        "Validasi data terlebih dahulu (misalnya dengan skema validasi) sebelum menggunakannya sebagai tipe spesifik."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "try {\n  throw new Error('Gagal');\n} catch (err) {\n  console.log(err.message);\n}",
+          "after": "try {\n  throw new Error('Gagal');\n} catch (err) {\n  if (err instanceof Error) {\n    console.log(err.message);\n  }\n}"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/functions.html#unknown"
+      ],
+      "severityHint": "error",
+      "tags": ["unknown", "narrowing", "error-handling"]
+    },
+    {
+      "id": "typescript.ts.18047",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 18047,
+      "match": {
+        "type": "regex",
+        "pattern": "'(.+)' is possibly 'null'",
+        "caseSensitive": false
+      },
+      "title": "Nilai mungkin bernilai null saat dipakai",
+      "simpleExplanation": "Nilai yang kamu gunakan bisa saja `null`, sehingga tidak aman jika langsung dipakai dalam operasi atau ekspresi tertentu.",
+      "technicalExplanation": "Saat `strictNullChecks` aktif, ekspresi yang bertipe union mengandung `null` ditolak pada konteks yang mensyaratkan nilai non-null.",
+      "possibleCauses": [
+        "Variabel diinisialisasi dengan `null` dan belum dipastikan terisi.",
+        "Nilai berasal dari fungsi atau API yang dapat mengembalikan `null`."
+      ],
+      "solutions": [
+        "Periksa kondisi `!== null` atau `if (nilai)` sebelum menggunakannya.",
+        "Berikan nilai bawaan menggunakan nullish coalescing (`??`)."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "const nama: string | null = null;\nconst panjang = nama.length;",
+          "after": "const nama: string | null = null;\nconst panjang = nama?.length ?? 0;"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#truthiness-narrowing"
+      ],
+      "severityHint": "error",
+      "tags": ["null", "strict-null-checks", "narrowing"]
+    },
+    {
+      "id": "typescript.ts.18048",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 18048,
+      "match": {
+        "type": "regex",
+        "pattern": "'(.+)' is possibly 'undefined'",
+        "caseSensitive": false
+      },
+      "title": "Nilai mungkin bernilai undefined saat dipakai",
+      "simpleExplanation": "Nilai yang kamu pakai bisa saja `undefined`, sehingga perlu diperiksa atau diberi nilai cadangan sebelum digunakan.",
+      "technicalExplanation": "Saat `strictNullChecks` aktif, penggunaan nilai bertipe union dengan `undefined` pada konteks yang membutuhkan tipe terdefinisi memicu error diagnostik.",
+      "possibleCauses": [
+        "Properti opsional atau elemen array yang diakses dengan indeks berpotensi `undefined`.",
+        "Parameter atau variabel belum terisi nilai sebelum dipakai."
+      ],
+      "solutions": [
+        "Gunakan pengecekan `undefined` atau `if` sebelum memakai nilai.",
+        "Gunakan optional chaining (`?.`) atau nullish coalescing (`??`)."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "const kota: string | undefined = undefined;\nconsole.log(kota.toUpperCase());",
+          "after": "const kota: string | undefined = undefined;\nconsole.log(kota?.toUpperCase() ?? '-');"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      ],
+      "severityHint": "error",
+      "tags": ["undefined", "strict-null-checks", "narrowing"]
+    },
+    {
+      "id": "typescript.ts.2349",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2349,
+      "match": {
+        "type": "regex",
+        "pattern": "This expression is not callable\\.",
+        "caseSensitive": false
+      },
+      "title": "Ekspresi tidak bisa dipanggil sebagai fungsi",
+      "simpleExplanation": "Kamu menambahkan tanda kurung `()` untuk memanggil sesuatu yang tipenya bukan fungsi.",
+      "technicalExplanation": "Pemeriksa tipe menemukan bahwa tipe ekspresi yang dipanggil tidak memiliki construct atau call signature yang valid.",
+      "possibleCauses": [
+        "Salah menamai variabel atau impor sehingga menimpa nama fungsi.",
+        "Mengira properti objek atau nilai kembalian adalah fungsi."
+      ],
+      "solutions": [
+        "Periksa tipe nilai yang dipanggil dan pastikan memang bertipe fungsi.",
+        "Hindari menamai variabel lokal sama dengan nama fungsi yang ingin dipanggil."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "const pesan = 'Halo';\npesan();",
+          "after": "function buatPesan() {\n  return 'Halo';\n}\nbuatPesan();"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/functions.html#call-signatures"
+      ],
+      "severityHint": "error",
+      "tags": ["function", "callable", "types"]
+    },
+    {
+      "id": "typescript.ts.2352",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2352,
+      "match": {
+        "type": "regex",
+        "pattern": "Conversion of type '(.+)' to type '(.+)' may be a mistake because neither type sufficiently overlaps with the other\\.",
+        "caseSensitive": false
+      },
+      "title": "Konversi tipe berisiko karena tipe tidak saling tumpang tindih",
+      "simpleExplanation": "Kamu melakukan `as` untuk mengubah tipe data ke tipe lain yang sama sekali berbeda strukturnya.",
+      "technicalExplanation": "Type assertion ditolak karena tipe sumber dan tipe target tidak memiliki irisan properti/struktur yang cukup sehingga berpotensi salah saat runtime.",
+      "possibleCauses": [
+        "Memaksa casting langsung antar tipe yang tidak berkaitan (misalnya `string` ke `number` atau objek berbeda).",
+        "Menggunakan `as` untuk menutupi ketidaksesuaian struktur data."
+      ],
+      "solutions": [
+        "Lakukan konversi nilai yang benar (misalnya `Number(...)` atau mapping objek), bukan sekadar `as`.",
+        "Jika memang diperlukan konversi paksa yang disadari, ubah dulu melalui `unknown` (`nilai as unknown as TargetType`)."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "const input = '42';\nconst angka = input as number;",
+          "after": "const input = '42';\nconst angka = Number(input);"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions"
+      ],
+      "severityHint": "error",
+      "tags": ["type-assertion", "casting", "types"]
+    },
+    {
+      "id": "typescript.ts.2355",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2355,
+      "match": {
+        "type": "regex",
+        "pattern": "A function whose declared type is neither 'undefined', 'void', nor 'any' must return a value\\.",
+        "caseSensitive": false
+      },
+      "title": "Fungsi wajib mengembalikan nilai sesuai tipe return",
+      "simpleExplanation": "Fungsi kamu dijanjikan mengembalikan nilai tertentu (misalnya `number` atau `string`), tetapi ada jalur eksekusi yang tidak me-`return` apa pun.",
+      "technicalExplanation": "TypeScript mendeteksi bahwa tidak semua alur kontrol pada fungsi dengan return type non-void/non-undefined/non-any berakhir pada pernyataan `return` yang valid.",
+      "possibleCauses": [
+        "Lupa menulis `return` di akhir fungsi atau di dalam salah satu cabang `if`/`else`.",
+        "Menulis tipe kembalian eksplisit tetapi fungsi tidak mengembalikan nilai."
+      ],
+      "solutions": [
+        "Pastikan setiap jalur eksekusi mengembalikan nilai dengan tipe yang sesuai.",
+        "Ubah tipe kembalian fungsi menjadi `void` bila fungsi memang tidak mengembalikan nilai."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "function cekStatus(aktif: boolean): string {\n  if (aktif) {\n    return 'Aktif';\n  }\n}",
+          "after": "function cekStatus(aktif: boolean): string {\n  if (aktif) {\n    return 'Aktif';\n  }\n  return 'Nonaktif';\n}"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/functions.html#return-type-annotations"
+      ],
+      "severityHint": "error",
+      "tags": ["function", "return", "control-flow"]
+    },
+    {
+      "id": "typescript.ts.2367",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2367,
+      "match": {
+        "type": "regex",
+        "pattern": "This comparison appears to be unintentional because the types '(.+)' and '(.+)' have no overlap\\.",
+        "caseSensitive": false
+      },
+      "title": "Perbandingan dua tipe yang tidak saling tumpang tindih",
+      "simpleExplanation": "Kamu membandingkan (`===` atau `!==`) dua nilai yang tipe datanya tidak pernah bisa sama.",
+      "technicalExplanation": "Pemeriksa kesetaraan mendeteksi bahwa irisan dari dua tipe yang dibandingkan adalah `never`, sehingga hasil perbandingannya secara statis selalu `false` (untuk `===`) atau `true` (untuk `!==`).",
+      "possibleCauses": [
+        "Membandingkan variabel bertipe `number` dengan literal `string`.",
+        "Salah menuliskan nilai status/enum yang dibandingkan."
+      ],
+      "solutions": [
+        "Periksa kembali tipe kedua nilai yang dibandingkan dan sesuaikan agar setipe.",
+        "Konversi tipe data terlebih dahulu bila memang perlu dibandingkan."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "const kode: number = 200;\nif (kode === '200') {\n  console.log('OK');\n}",
+          "after": "const kode: number = 200;\nif (kode === 200) {\n  console.log('OK');\n}"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#equality-narrowing"
+      ],
+      "severityHint": "error",
+      "tags": ["comparison", "equality", "types"]
+    },
+    {
+      "id": "typescript.ts.2454",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2454,
+      "match": {
+        "type": "regex",
+        "pattern": "Variable '(.+)' is used before being assigned\\.",
+        "caseSensitive": false
+      },
+      "title": "Variabel dipakai sebelum diberi nilai",
+      "simpleExplanation": "Kamu membaca atau memakai variabel `let` yang belum dipastikan sudah diberi nilai sebelumnya.",
+      "technicalExplanation": "Analisis alur kontrol mendeteksi bahwa variabel dapat diakses pada jalur eksekusi tertentu sebelum assignment yang pasti terjadi.",
+      "possibleCauses": [
+        "Variabel dideklarasikan dengan `let` tanpa nilai awal dan pengisiannya berada di dalam blok kondisional yang bisa terlewati.",
+        "Variabel dipakai di dalam callback/fungsi sebelum pengisian nilai dijalankan."
+      ],
+      "solutions": [
+        "Beri nilai awal saat mendeklarasikan variabel.",
+        "Pastikan semua cabang kondisi memberikan nilai pada variabel sebelum digunakan."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "let hasil: string;\nconsole.log(hasil);",
+          "after": "let hasil: string = '';\nconsole.log(hasil);"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/tsconfig#strictNullChecks"
+      ],
+      "severityHint": "error",
+      "tags": ["variable", "assignment", "control-flow"]
+    },
+    {
+      "id": "typescript.ts.2571",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2571,
+      "match": {
+        "type": "regex",
+        "pattern": "'(.+)' is of type 'unknown'\\.",
+        "caseSensitive": false
+      },
+      "title": "Objek bertipe unknown tidak bisa langsung diakses anggotanya",
+      "simpleExplanation": "Nilai bertipe `unknown` tidak boleh langsung diambil properti atau metodenya sebelum dipastikan bentuk tipenya.",
+      "technicalExplanation": "Akses properti pada tipe `unknown` ditolak karena tipe tidak memiliki jaminan struktur hingga dipersempit dengan type guard.",
+      "possibleCauses": [
+        "Mengambil properti dari data dinamis (`unknown`) tanpa pengecekan `typeof` atau `in`.",
+        "Menerima parameter atau hasil fungsi bertipe `unknown`."
+      ],
+      "solutions": [
+        "Gunakan operator `in`, `typeof`, atau type predicate untuk mempersempit tipe.",
+        "Definisikan `interface` atau `type` yang jelas untuk data tersebut."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "function cetakPanjang(data: unknown) {\n  return data.length;\n}",
+          "after": "function cetakPanjang(data: unknown) {\n  if (typeof data === 'string') {\n    return data.length;\n  }\n  return 0;\n}"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      ],
+      "severityHint": "error",
+      "tags": ["unknown", "property", "narrowing"]
+    },
+    {
+      "id": "typescript.ts.2693",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2693,
+      "match": {
+        "type": "regex",
+        "pattern": "'(.+)' only refers to a type, but is being used as a value here\\.",
+        "caseSensitive": false
+      },
+      "title": "Tipe dipakai sebagai nilai saat runtime",
+      "simpleExplanation": "Nama yang kamu pakai hanya berupa definisi tipe (`type` atau `interface`), bukan nilai/variabel/kelas yang ada saat kode dijalankan.",
+      "technicalExplanation": "TypeScript memisahkan ruang nama tipe dan nilai; simbol yang hanya ada di type space tidak tersedia di JavaScript hasil kompilasi.",
+      "possibleCauses": [
+        "Menggunakan `interface` atau `type alias` sebagai objek atau nilai ekspresi.",
+        "Mengimpor dengan `import type` lalu memakainya sebagai nilai."
+      ],
+      "solutions": [
+        "Gunakan nilai, konstanta, atau kelas yang memang ada saat runtime.",
+        "Hapus `type` pada `import` jika simbol tersebut memang dibutuhkan sebagai nilai."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "interface Config { port: number }\nconst p = Config.port;",
+          "after": "const config = { port: 3000 };\nconst p = config.port;"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/types-from-types.html"
+      ],
+      "severityHint": "error",
+      "tags": ["type-only", "value", "interface"]
+    },
+    {
+      "id": "typescript.ts.2739",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2739,
+      "match": {
+        "type": "regex",
+        "pattern": "Type '(.+)' is missing the following properties from type '(.+)': (.+)",
+        "caseSensitive": false
+      },
+      "title": "Beberapa properti wajib belum ada pada tipe",
+      "simpleExplanation": "Objek atau tipe yang kamu berikan masih kurang satu atau beberapa properti wajib yang diminta oleh tipe target.",
+      "technicalExplanation": "Pemeriksaan assignability gagal karena tipe sumber tidak memiliki seluruh properti wajib yang didefinisikan pada tipe target.",
+      "possibleCauses": [
+        "Objek yang dibuat belum melengkapi semua field wajib pada `interface`/`type`.",
+        "Mengembalikan objek parsial dari fungsi yang bertipe objek lengkap."
+      ],
+      "solutions": [
+        "Lengkapi semua properti wajib yang disebutkan pada pesan eror.",
+        "Jadikan properti opsional (`?`) pada definisi tipe bila memang tidak wajib diisi."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "interface Profil { nama: string; email: string }\nconst p: Profil = { nama: 'Raka' };",
+          "after": "interface Profil { nama: string; email: string }\nconst p: Profil = { nama: 'Raka', email: 'raka@example.com' };"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/objects.html#property-modifiers"
+      ],
+      "severityHint": "error",
+      "tags": ["object", "missing-properties", "types"]
+    },
+    {
+      "id": "typescript.ts.2769",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 2769,
+      "match": {
+        "type": "regex",
+        "pattern": "No overload matches this call\\.",
+        "caseSensitive": false
+      },
+      "title": "Tidak ada definisi overload fungsi yang cocok",
+      "simpleExplanation": "Cara kamu memanggil fungsi (jumlah atau tipe argumennya) tidak cocok dengan varian pemanggilan mana pun yang disediakan fungsi tersebut.",
+      "technicalExplanation": "Fungsi memiliki beberapa overload signature, dan argumen yang diberikan tidak memenuhi satu pun signature yang tersedia.",
+      "possibleCauses": [
+        "Salah satu argumen bertipe berbeda dari yang diterima oleh tiap overload.",
+        "Kombinasi argumen tidak sesuai dengan pola overload yang diizinkan."
+      ],
+      "solutions": [
+        "Periksa daftar overload fungsi di editor atau dokumentasi dan sesuaikan argumennya.",
+        "Pastikan tipe argumen sudah sesuai sebelum dipanggil."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "function format(nilai: string): string;\nfunction format(nilai: number): string;\nfunction format(nilai: string | number): string {\n  return String(nilai);\n}\nformat(true);",
+          "after": "function format(nilai: string): string;\nfunction format(nilai: number): string;\nfunction format(nilai: string | number): string {\n  return String(nilai);\n}\nformat(123);"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/functions.html#function-overloads"
+      ],
+      "severityHint": "error",
+      "tags": ["function", "overloads", "arguments"]
+    },
+    {
+      "id": "typescript.ts.7053",
+      "pack": "typescript",
+      "category": "language",
+      "source": "ts",
+      "code": 7053,
+      "match": {
+        "type": "regex",
+        "pattern": "Element implicitly has an 'any' type because expression of type '(.+)' can't be used to index type '(.+)'\\.",
+        "caseSensitive": false
+      },
+      "title": "Key tidak bisa dipakai untuk mengindeks objek secara langsung",
+      "simpleExplanation": "TypeScript menolak mengambil nilai dari objek memakai variabel key karena tipe key-nya belum dipastikan aman untuk objek tersebut.",
+      "technicalExplanation": "Dengan `noImplicitAny` atau `suppressImplicitAnyIndexErrors` nonaktif, pengindeksan objek dengan tipe key yang tidak memiliki index signature yang cocok menghasilkan implicit `any`.",
+      "possibleCauses": [
+        "Mengakses `objek[key]` padahal `key` bertipe `string` umum sedangkan `objek` hanya punya properti tertentu.",
+        "Objek belum diberi `Record<...>` atau index signature."
+      ],
+      "solutions": [
+        "Gunakan tipe `keyof typeof objek` atau `Record<string, ...>` bila sesuai.",
+        "Persempit tipe key atau gunakan `Map` jika key bersifat dinamis."
+      ],
+      "examples": [
+        {
+          "language": "ts",
+          "before": "const harga = { kopi: 15000, teh: 10000 };\nfunction ambilHarga(nama: string) {\n  return harga[nama];\n}",
+          "after": "const harga: Record<string, number> = { kopi: 15000, teh: 10000 };\nfunction ambilHarga(nama: string) {\n  return harga[nama];\n}"
+        }
+      ],
+      "references": [
+        "https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html"
+      ],
+      "severityHint": "error",
+      "tags": ["index-signature", "object", "implicit-any"]
     }
   ]
 }
