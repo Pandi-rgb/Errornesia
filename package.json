@@ -2,7 +2,7 @@
   "name": "errornesia",
   "displayName": "ErrorNesia",
   "description": "Penjelasan error pemrograman JavaScript, TypeScript, dan React dalam Bahasa Indonesia langsung di VS Code.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "MohSahrilApandi",
   "engines": {
     "vscode": "^1.90.0"

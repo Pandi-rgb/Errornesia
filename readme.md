@@ -55,12 +55,12 @@ Informasi lebih lanjut dan repositori proyek dapat diakses di: [github.com/Pandi
 
 ## Cakupan Saat Ini (v0.1.3)
 
-Saat ini tersedia **3I aturan error** yang paling sering ditemui:
+Saat ini tersedia **44 aturan error** yang paling sering ditemui:
 
 | Ekosistem      | Cakupan           | Jumlah Aturan | Sumber Diagnostic |
 | -------------- | ----------------- | ------------- | ----------------- |
 | **JavaScript** | JS / JSX          | 10 aturan     | `eslint`, `ts`    |
-| **TypeScript** | TS / TSX          | 11 aturan     | `ts`              |
+| **TypeScript** | TS / TSX          | 24 aturan     | `ts`              |
 | **React**      | JSX / TSX / Hooks | 10 aturan     | `eslint`, `ts`    |
 
 ## Cara Menggunakan
