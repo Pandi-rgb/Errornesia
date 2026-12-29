@@ -28,6 +28,59 @@ Setiap penambahan fitur, perubahan perilaku, maupun pembaruan penting wajib dise
 
 Dokumentasi harus menjelaskan fitur yang tersedia, cara penggunaan, serta informasi teknis atau panduan lain yang diperlukan agar pengguna dapat memahami dan menggunakan extension dengan baik.
 
+### 4. Menggunakan Pull Request
+
+Seluruh kontribusi dari kontributor eksternal wajib diajukan melalui **Pull Request (PR)**.
+
+Kontributor tidak diperkenankan melakukan perubahan langsung pada branch utama (`main`) repository.
+
+Setiap perubahan harus melalui proses pemeriksaan oleh maintainer sebelum digabungkan ke repository utama.
+
+## Alur Kontribusi
+
+Ikuti langkah-langkah berikut untuk mulai berkontribusi:
+
+1. **Fork Repository**
+
+   Buat salinan repository ErrorNesia ke akun GitHub pribadi.
+
+2. **Clone Repository**
+
+   Unduh repository hasil fork ke komputer lokal untuk memulai pengembangan.
+
+3. **Buat Branch Baru**
+
+   Buat branch khusus untuk setiap fitur atau perbaikan yang dikerjakan. Gunakan nama branch yang deskriptif, misalnya `fitur-dukungan-php` atau `perbaikan-penjelasan-error`.
+
+4. **Lakukan Pengembangan**
+
+   Mulai mengembangkan fitur, memperbaiki bug, atau melakukan perubahan lainnya sesuai ketentuan kontribusi ErrorNesia.
+
+5. **Push Perubahan**
+
+   Kirim perubahan ke repository hasil fork milik pribadi, bukan langsung ke repository utama ErrorNesia.
+
+6. **Buat Pull Request**
+
+   Ajukan Pull Request dari branch hasil pengembangan ke branch `main` repository ErrorNesia. Sertakan penjelasan mengenai perubahan yang dilakukan.
+
+7. **Tunggu Proses Review**
+
+   Maintainer akan memeriksa perubahan yang diajukan. Jika terdapat masukan atau perbaikan, kontributor diharapkan menindaklanjutinya.
+
+8. **Merge Pull Request**
+
+   Setelah perubahan dinyatakan sesuai, maintainer akan menggabungkan Pull Request ke repository utama.
+
+## Ketentuan Tambahan
+
+- Pastikan perubahan yang diajukan tidak merusak fitur yang sudah tersedia.
+- Hindari memasukkan file yang tidak diperlukan ke dalam Pull Request.
+- Satu Pull Request sebaiknya berfokus pada satu fitur atau perbaikan tertentu.
+- Jelaskan perubahan yang dilakukan dengan jelas agar mudah dipahami oleh maintainer.
+- Pastikan kode sudah diperiksa dan diuji sebelum mengajukan Pull Request.
+- Jangan mengajukan perubahan yang bertentangan dengan prinsip dan identitas ErrorNesia.
+
 ## Penutup
 
 ErrorNesia terbuka bagi siapa pun yang ingin berkontribusi, baik dalam pengembangan fitur, penambahan dukungan bahasa pemrograman, perbaikan bug, maupun penyempurnaan dokumentasi.
