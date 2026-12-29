@@ -332,6 +332,468 @@
       ],
       "severityHint": "error",
       "tags": ["scope", "hoisting", "tdz"]
+    },
+    {
+      "id": "javascript.eslint.no-var",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-var",
+      "match": {
+        "type": "substring",
+        "pattern": "Unexpected var, use let or const instead",
+        "caseSensitive": false
+      },
+      "title": "Hindari penggunaan var, gunakan let atau const",
+      "simpleExplanation": "Kata kunci `var` memiliki aturan scope yang lebih longgar dan mudah memicu bug tak terduga; gunakan `const` atau `let`.",
+      "technicalExplanation": "ESLint rule `no-var` mendorong penggunaan `let` dan `const` yang memiliki block scoping dan mencegah hoisting tak terduga.",
+      "possibleCauses": [
+        "Menulis deklarasi variabel dengan `var` mengikuti kebiasaan lama."
+      ],
+      "solutions": [
+        "Ganti `var` menjadi `const` jika nilai tidak diubah, atau `let` jika nilai berubah."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "var namaToko = 'Warung Kode';",
+          "after": "const namaToko = 'Warung Kode';"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-var"],
+      "severityHint": "warning",
+      "tags": ["var", "scope", "style"]
+    },
+    {
+      "id": "javascript.eslint.no-empty",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-empty",
+      "match": {
+        "type": "substring",
+        "pattern": "Empty block statement",
+        "caseSensitive": false
+      },
+      "title": "Blok kode kosong ditemukan",
+      "simpleExplanation": "Ada blok `{ ... }` yang dibiarkan kosong, misalnya blok `catch` yang tidak menangani atau mencatat error sama sekali.",
+      "technicalExplanation": "ESLint rule `no-empty` menandai blok pernyataan kosong yang sering menandakan logika belum selesai atau error yang tertelan diam-diam.",
+      "possibleCauses": [
+        "Blok `catch (err) {}` dibiarkan kosong saat menangani error.",
+        "Blok `if` atau `else` belum diisi logika."
+      ],
+      "solutions": [
+        "Isi blok dengan penanganan error atau logika yang sesuai.",
+        "Tambahkan komentar di dalam blok jika memang sengaja dikosongkan dan diizinkan aturan."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "try {\n  JSON.parse(teks);\n} catch (e) {}",
+          "after": "try {\n  JSON.parse(teks);\n} catch (e) {\n  console.error('JSON tidak valid:', e);\n}"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-empty"],
+      "severityHint": "warning",
+      "tags": ["block", "catch", "cleanup"]
+    },
+    {
+      "id": "javascript.eslint.no-debugger",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-debugger",
+      "match": {
+        "type": "substring",
+        "pattern": "Unexpected 'debugger' statement",
+        "caseSensitive": false
+      },
+      "title": "Pernyataan debugger masih tertinggal",
+      "simpleExplanation": "Ada perintah `debugger;` yang akan menghentikan eksekusi kode saat devtools terbuka; sebaiknya dihapus sebelum commit atau rilis.",
+      "technicalExplanation": "ESLint rule `no-debugger` melarang statement `debugger` agar tidak mengganggu alur eksekusi di lingkungan produksi.",
+      "possibleCauses": [
+        "Lupa menghapus `debugger;` setelah selesai memeriksa alur eksekusi."
+      ],
+      "solutions": [
+        "Hapus baris `debugger;` dari kode."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "function proses() {\n  debugger;\n  return true;\n}",
+          "after": "function proses() {\n  return true;\n}"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-debugger"],
+      "severityHint": "error",
+      "tags": ["debug", "cleanup"]
+    },
+    {
+      "id": "javascript.eslint.no-duplicate-case",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-duplicate-case",
+      "match": {
+        "type": "substring",
+        "pattern": "Duplicate case label",
+        "caseSensitive": false
+      },
+      "title": "Nilai case ganda pada switch",
+      "simpleExplanation": "Di dalam satu blok `switch`, ada dua `case` dengan nilai yang sama sehingga `case` kedua tidak akan pernah tercapai.",
+      "technicalExplanation": "ESLint rule `no-duplicate-case` mendeteksi ekspresi `case` identik dalam pernyataan `switch` yang sama.",
+      "possibleCauses": [
+        "Salah ketik atau duplikasi baris `case` pada blok `switch`."
+      ],
+      "solutions": [
+        "Hapus `case` yang ganda atau gabungkan logikanya bila memang dimaksudkan sama."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "switch (peran) {\n  case 'admin':\n    break;\n  case 'admin':\n    break;\n}",
+          "after": "switch (peran) {\n  case 'admin':\n    break;\n  case 'user':\n    break;\n}"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-duplicate-case"],
+      "severityHint": "error",
+      "tags": ["switch", "duplicate"]
+    },
+    {
+      "id": "javascript.eslint.no-self-assign",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-self-assign",
+      "match": {
+        "type": "regex",
+        "pattern": "'(.+)' is assigned to itself",
+        "caseSensitive": false
+      },
+      "title": "Variabel atau properti diisi dengan dirinya sendiri",
+      "simpleExplanation": "Kamu mengisi variabel atau properti dengan nilai yang sama persis (`x = x`), yang biasanya menandakan typo nama variabel lain.",
+      "technicalExplanation": "ESLint rule `no-self-assign` menandai assignment yang sisi kiri dan kanannya merujuk ke target yang sama tanpa efek perubahan nilai.",
+      "possibleCauses": [
+        "Salah ketik nama parameter atau variabel saat mengisi nilai di dalam konstruktor atau fungsi."
+      ],
+      "solutions": [
+        "Periksa nama variabel di sisi kiri dan kanan lalu perbaiki yang salah ketik."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "function setNama(namaBaru) {\n  namaBaru = namaBaru;\n}",
+          "after": "function setNama(namaBaru) {\n  return namaBaru;\n}"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-self-assign"],
+      "severityHint": "error",
+      "tags": ["assignment", "typo"]
+    },
+    {
+      "id": "javascript.eslint.no-fallthrough",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-fallthrough",
+      "match": {
+        "type": "substring",
+        "pattern": "Expected a 'break' statement before",
+        "caseSensitive": false
+      },
+      "title": "Lupa break di akhir blok case pada switch",
+      "simpleExplanation": "Eksekusi pada `case` ini akan terus 'jatuh' ke `case` berikutnya karena belum diakhiri `break` atau `return`.",
+      "technicalExplanation": "ESLint rule `no-fallthrough` memperingatkan perpindahan eksekusi antar `case` pada `switch` tanpa terminator (`break`, `return`, `throw`) atau komentar `// falls through`.",
+      "possibleCauses": [
+        "Lupa menuliskan `break;` di akhir blok `case`."
+      ],
+      "solutions": [
+        "Tambahkan `break;` atau `return` di akhir blok `case` bila tidak ingin lanjut ke `case` berikutnya."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "switch (hari) {\n  case 1:\n    console.log('Senin');\n  case 2:\n    console.log('Selasa');\n    break;\n}",
+          "after": "switch (hari) {\n  case 1:\n    console.log('Senin');\n    break;\n  case 2:\n    console.log('Selasa');\n    break;\n}"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-fallthrough"],
+      "severityHint": "error",
+      "tags": ["switch", "control-flow"]
+    },
+    {
+      "id": "javascript.eslint.no-async-promise-executor",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-async-promise-executor",
+      "match": {
+        "type": "substring",
+        "pattern": "Promise executor functions should not be async",
+        "caseSensitive": false
+      },
+      "title": "Jangan jadikan executor new Promise sebagai async",
+      "simpleExplanation": "Fungsi di dalam `new Promise(async (resolve, reject) => ...)` sebaiknya tidak memakai `async` karena error di dalamnya tidak otomatis ditangkap oleh `reject`.",
+      "technicalExplanation": "ESLint rule `no-async-promise-executor` melarang `async` executor karena exception yang dilempar di dalam fungsi `async` tidak akan memicu penolakan Promise secara otomatis.",
+      "possibleCauses": [
+        "Menambahkan `async` di depan callback `new Promise(...)` agar bisa memakai `await`."
+      ],
+      "solutions": [
+        "Gunakan `async`/`await` di fungsi terpisah atau rangkai `.then()`/`.catch()` alih-alih membuat executor `new Promise` menjadi `async`."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "new Promise(async (resolve) => {\n  const data = await ambilData();\n  resolve(data);\n});",
+          "after": "async function muatData() {\n  return await ambilData();\n}"
+        }
+      ],
+      "references": [
+        "https://eslint.org/docs/latest/rules/no-async-promise-executor"
+      ],
+      "severityHint": "error",
+      "tags": ["promise", "async", "error-handling"]
+    },
+    {
+      "id": "javascript.eslint.no-constant-condition",
+      "pack": "javascript",
+      "category": "language",
+      "source": "eslint",
+      "code": "no-constant-condition",
+      "match": {
+        "type": "substring",
+        "pattern": "Unexpected constant condition",
+        "caseSensitive": false
+      },
+      "title": "Kondisi pada if atau loop selalu bernilai tetap",
+      "simpleExplanation": "Kondisi pada `if`, `while`, atau ternary memakai nilai konstan (seperti `if (true)` atau `while (1)`), yang sering kali menandakan typo atau loop tak berujung.",
+      "technicalExplanation": "ESLint rule `no-constant-condition` mendeteksi ekspresi kondisi yang secara statis selalu truthy atau falsy.",
+      "possibleCauses": [
+        "Menulis `=` (assignment) alih-alih `===` atau salah meletakkan kondisi."
+      ],
+      "solutions": [
+        "Ganti dengan kondisi dinamis yang sesuai kebutuhan."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "if (true) {\n  console.log('Selalu tampil');\n}",
+          "after": "if (sudahLogin) {\n  console.log('Selamat datang');\n}"
+        }
+      ],
+      "references": ["https://eslint.org/docs/latest/rules/no-constant-condition"],
+      "severityHint": "warning",
+      "tags": ["condition", "loop", "logic"]
+    },
+    {
+      "id": "javascript.runtime.typeerror-undefined-prop",
+      "pack": "javascript",
+      "category": "language",
+      "source": "runtime",
+      "code": "TypeError",
+      "match": {
+        "type": "regex",
+        "pattern": "Cannot read properties of (undefined|null) \\(reading '(.+)'\\)",
+        "caseSensitive": false
+      },
+      "title": "Gagal membaca properti dari undefined atau null",
+      "simpleExplanation": "Kode mencoba mengambil properti dari nilai yang ternyata `undefined` atau `null` saat program berjalan.",
+      "technicalExplanation": "Runtime `TypeError` terjadi ketika melakukan property access pada nilai `null` atau `undefined` yang tidak memiliki properti.",
+      "possibleCauses": [
+        "Data dari API atau state belum tersedia saat komponen/fungsi dijalankan.",
+        "Hasil pencarian array (`find`) tidak menemukan data sehingga mengembalikan `undefined`."
+      ],
+      "solutions": [
+        "Gunakan optional chaining (`obj?.prop`) dan nilai bawaan (`??`).",
+        "Pastikan data sudah ada sebelum mengakses properti di dalamnya."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "const user = undefined;\nconsole.log(user.nama);",
+          "after": "const user = undefined;\nconsole.log(user?.nama ?? 'Tamu');"
+        }
+      ],
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Cant_access_property"
+      ],
+      "severityHint": "error",
+      "tags": ["runtime", "typeerror", "undefined", "null"]
+    },
+    {
+      "id": "javascript.runtime.typeerror-not-a-function",
+      "pack": "javascript",
+      "category": "language",
+      "source": "runtime",
+      "code": "TypeError",
+      "match": {
+        "type": "regex",
+        "pattern": "(.+) is not a function",
+        "caseSensitive": false
+      },
+      "title": "Mencoba memanggil sesuatu yang bukan fungsi",
+      "simpleExplanation": "Kamu memanggil sesuatu dengan tanda kurung `()`, padahal nilainya bukan fungsi (misalnya `undefined`, objek, atau angka).",
+      "technicalExplanation": "Runtime `TypeError` muncul ketika `[[Call]]` dipanggil pada nilai yang tidak callable.",
+      "possibleCauses": [
+        "Salah import (default vs named export) sehingga nilai yang terimpor adalah `undefined` atau objek.",
+        "Nama fungsi tertimpa oleh variabel atau properti dengan nama yang sama."
+      ],
+      "solutions": [
+        "Periksa cara import/export dan pastikan nilai yang dipanggil memang berupa fungsi.",
+        "Pastikan callback opsional diperiksa dulu sebelum dipanggil (`onClick?.()`)."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "const fn = null;\nfn();",
+          "after": "const fn = () => 'Siap';\nfn();"
+        }
+      ],
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Not_a_function"
+      ],
+      "severityHint": "error",
+      "tags": ["runtime", "typeerror", "function"]
+    },
+    {
+      "id": "javascript.runtime.reference-not-defined",
+      "pack": "javascript",
+      "category": "language",
+      "source": "runtime",
+      "code": "ReferenceError",
+      "match": {
+        "type": "regex",
+        "pattern": "(.+) is not defined",
+        "caseSensitive": false
+      },
+      "title": "Referensi variabel atau fungsi tidak ditemukan saat runtime",
+      "simpleExplanation": "Saat program dijalankan, JavaScript tidak menemukan variabel atau fungsi dengan nama tersebut di scope yang bisa dijangkau.",
+      "technicalExplanation": "Runtime `ReferenceError` dilempar ketika me-resolve identifier yang tidak ada di lexical environment manapun.",
+      "possibleCauses": [
+        "Salah ketik nama variabel/fungsi atau lupa mendeklarasikannya.",
+        "Variabel berada di dalam blok `{}` atau fungsi lain sehingga tidak terlihat di luar."
+      ],
+      "solutions": [
+        "Periksa ejaan dan scope variabel/fungsi yang dipanggil.",
+        "Deklarasikan atau impor variabel di scope yang sesuai."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "console.log(nilaiBelumAda);",
+          "after": "const nilaiBelumAda = 10;\nconsole.log(nilaiBelumAda);"
+        }
+      ],
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Not_defined"
+      ],
+      "severityHint": "error",
+      "tags": ["runtime", "referenceerror", "scope"]
+    },
+    {
+      "id": "javascript.runtime.range-call-stack",
+      "pack": "javascript",
+      "category": "language",
+      "source": "runtime",
+      "code": "RangeError",
+      "match": {
+        "type": "substring",
+        "pattern": "Maximum call stack size exceeded",
+        "caseSensitive": false
+      },
+      "title": "Call stack penuh (kemungkinan rekursi tak berhenti)",
+      "simpleExplanation": "Fungsi memanggil dirinya sendiri atau memicu rantai panggilan terus-menerus tanpa berhenti hingga memori call stack penuh.",
+      "technicalExplanation": "Runtime `RangeError` terjadi saat kedalaman call stack melampaui batas maksimum engine JavaScript.",
+      "possibleCauses": [
+        "Fungsi rekursif tidak memiliki base case atau base case tidak pernah tercapai.",
+        "State/efek saling memicu pemanggilan berulang tanpa batas."
+      ],
+      "solutions": [
+        "Tambahkan syarat berhenti (base case) yang jelas pada fungsi rekursif.",
+        "Pastikan parameter berubah menuju kondisi berhenti di tiap panggilan."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "function hitungMundur(n) {\n  return hitungMundur(n - 1);\n}",
+          "after": "function hitungMundur(n) {\n  if (n <= 0) return 0;\n  return hitungMundur(n - 1);\n}"
+        }
+      ],
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Too_much_recursion"
+      ],
+      "severityHint": "error",
+      "tags": ["runtime", "rangeerror", "recursion"]
+    },
+    {
+      "id": "javascript.runtime.syntax-unexpected-token",
+      "pack": "javascript",
+      "category": "language",
+      "source": "runtime",
+      "code": "SyntaxError",
+      "match": {
+        "type": "regex",
+        "pattern": "Unexpected token .+",
+        "caseSensitive": false
+      },
+      "title": "Kesalahan penulisan sintaks (token tidak terduga)",
+      "simpleExplanation": "Ada karakter atau tanda baca yang tidak sesuai aturan sintaks JavaScript, misalnya kurang tanda kurung, koma, atau tanda kutip.",
+      "technicalExplanation": "Parser JavaScript gagal mem-parse kode karena menemukan token yang tidak valid pada posisi tersebut.",
+      "possibleCauses": [
+        "Kurang atau berlebih tanda `)`, `}`, `]`, koma, atau tanda kutip.",
+        "Menulis sintaks yang belum didukung oleh environment/parser saat ini."
+      ],
+      "solutions": [
+        "Periksa pasangan tanda kurung, koma, dan tanda kutip di sekitar baris yang ditunjuk.",
+        "Gunakan linter atau formatter untuk membantu menemukan kesalahan sintaks."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "const angka = [1, 2, 3;",
+          "after": "const angka = [1, 2, 3];"
+        }
+      ],
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Unexpected_token"
+      ],
+      "severityHint": "error",
+      "tags": ["runtime", "syntaxerror", "syntax"]
+    },
+    {
+      "id": "javascript.runtime.syntax-json-parse",
+      "pack": "javascript",
+      "category": "language",
+      "source": "runtime",
+      "code": "SyntaxError",
+      "match": {
+        "type": "regex",
+        "pattern": "JSON\\.parse|Unexpected end of JSON input|Unexpected token .+ in JSON",
+        "caseSensitive": false
+      },
+      "title": "Format teks JSON tidak valid saat di-parse",
+      "simpleExplanation": "Data string yang kamu coba ubah dengan `JSON.parse()` bukan format JSON yang sah (misalnya terpotong, kosong, atau memakai tanda kutip tunggal).",
+      "technicalExplanation": "Runtime `SyntaxError` dilempar oleh `JSON.parse` ketika input tidak mematuhi tata bahasa JSON.",
+      "possibleCauses": [
+        "Respons API kosong atau berupa pesan error teks biasa (bukan JSON).",
+        "JSON terpotong atau menggunakan tanda kutip tunggal (`'...'`) alih-alih ganda (`\"...\"`)."
+      ],
+      "solutions": [
+        "Bungkus `JSON.parse(...)` dengan `try ... catch` dan periksa isi teks sebelum di-parse.",
+        "Pastikan sumber data menghasilkan JSON yang valid."
+      ],
+      "examples": [
+        {
+          "language": "js",
+          "before": "const data = JSON.parse('{\"nama\": \"Budi\"');",
+          "after": "let data = null;\ntry {\n  data = JSON.parse('{\"nama\": \"Budi\"}');\n} catch (e) {\n  console.error('JSON gagal di-parse:', e);\n}"
+        }
+      ],
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+      ],
+      "severityHint": "error",
+      "tags": ["runtime", "syntaxerror", "json"]
     }
   ]
 }
