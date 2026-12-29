@@ -338,6 +338,258 @@
       ],
       "severityHint": "warning",
       "tags": ["jsx", "children", "style"]
+    },
+    {
+      "id": "react.ts.7026",
+      "pack": "react",
+      "category": "library",
+      "source": "ts",
+      "code": 7026,
+      "match": {
+        "type": "substring",
+        "pattern": "JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists",
+        "caseSensitive": false
+      },
+      "title": "Tipe elemen JSX tidak ditemukan (@types/react belum terpasang)",
+      "simpleExplanation": "TypeScript tidak mengenali tipe elemen HTML/JSX bawaan karena definisi tipe React belum tersedia di proyek.",
+      "technicalExplanation": "Tidak ada deklarasi `JSX.IntrinsicElements` yang termuat di lingkungan kompilasi TypeScript, sehingga elemen JSX tidak memiliki definisi tipe standar.",
+      "possibleCauses": [
+        "`@types/react` belum di-install.",
+        "`tsconfig.json` membatasi `types` sehingga definisi React tidak ikut dimuat."
+      ],
+      "solutions": [
+        "Pasang `@types/react` (`npm install -D @types/react`).",
+        "Periksa pengaturan `types` dan `include` pada `tsconfig.json`."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "export function App() {\n  return <div>Halo</div>;\n}",
+          "after": "// Pastikan @types/react terpasang di devDependencies\nexport function App() {\n  return <div>Halo</div>;\n}"
+        }
+      ],
+      "references": ["https://www.typescriptlang.org/tsconfig#jsx"],
+      "severityHint": "error",
+      "tags": ["jsx", "types", "react"]
+    },
+    {
+      "id": "react.ts.2740",
+      "pack": "react",
+      "category": "library",
+      "source": "ts",
+      "code": 2740,
+      "match": {
+        "type": "regex",
+        "pattern": "Type '(.+)' is missing the following properties from type '(.+)':",
+        "caseSensitive": false
+      },
+      "title": "Objek atau props kurang properti wajib saat dikirim ke komponen",
+      "simpleExplanation": "Nilai atau objek props yang kamu berikan ke komponen belum punya beberapa properti wajib yang diminta tipe komponen tersebut.",
+      "technicalExplanation": "Assignability pada props atau nilai komponen gagal karena tipe sumber tidak memiliki seluruh properti wajib dari tipe target.",
+      "possibleCauses": [
+        "Mengirim objek state/data yang belum lengkap ke komponen.",
+        "Salah nama field pada data yang di-spread (`{...props}`)."
+      ],
+      "solutions": [
+        "Lengkapi properti yang diminta pada objek atau props.",
+        "Jadikan properti bersifat opsional (`?`) jika memang tidak selalu wajib."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "type CardProps = { title: string; subtitle: string };\nfunction Card({ title, subtitle }: CardProps) {\n  return <div>{title} - {subtitle}</div>;\n}\nconst data = { title: 'Info' };\n<Card {...data} />;",
+          "after": "type CardProps = { title: string; subtitle: string };\nfunction Card({ title, subtitle }: CardProps) {\n  return <div>{title} - {subtitle}</div>;\n}\nconst data = { title: 'Info', subtitle: 'Detail' };\n<Card {...data} />;"
+        }
+      ],
+      "references": ["https://react.dev/learn/passing-props-to-a-component"],
+      "severityHint": "error",
+      "tags": ["props", "tsx", "types"]
+    },
+    {
+      "id": "react.eslint.no-direct-mutation-state",
+      "pack": "react",
+      "category": "library",
+      "source": "eslint",
+      "code": "react/no-direct-mutation-state",
+      "match": {
+        "type": "substring",
+        "pattern": "Do not mutate state directly",
+        "caseSensitive": false
+      },
+      "title": "Jangan mengubah state secara langsung",
+      "simpleExplanation": "State tidak boleh diubah langsung (mutasi); gunakan fungsi setter (`setState` / `set...`) atau salinan baru agar perubahan terdeteksi.",
+      "technicalExplanation": "Mengubah state atau objek/array di dalam state secara langsung dapat membuat React melewatkan render ulang atau menghasilkan state yang tidak konsisten.",
+      "possibleCauses": [
+        "Mengubah properti objek atau `.push()` langsung pada state."
+      ],
+      "solutions": [
+        "Buat salinan baru (misalnya memakai spread operator `[...arr, item]` atau `{ ...obj, key: val }`) dan kirim ke fungsi setter."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "items.push('Baru');\nsetItems(items);",
+          "after": "setItems((prev) => [...prev, 'Baru']);"
+        }
+      ],
+      "references": ["https://react.dev/learn/updating-objects-in-state"],
+      "severityHint": "error",
+      "tags": ["state", "immutability", "react"]
+    },
+    {
+      "id": "react.eslint.jsx-no-target-blank",
+      "pack": "react",
+      "category": "library",
+      "source": "eslint",
+      "code": "react/jsx-no-target-blank",
+      "match": {
+        "type": "substring",
+        "pattern": "Using target=\"_blank\" without rel=\"noreferrer\"",
+        "caseSensitive": false
+      },
+      "title": "Tambahkan rel=\"noreferrer\" saat memakai target=\"_blank\"",
+      "simpleExplanation": "Jika tautan (`<a>`) membuka tab baru dengan `target=\"_blank\"`, tambahkan `rel=\"noreferrer\"` demi keamanan.",
+      "technicalExplanation": "Aturan `react/jsx-no-target-blank` memperingatkan potensi celah keamanan `window.opener` ketika membuka tab baru tanpa `noreferrer`.",
+      "possibleCauses": [
+        "Menulis `<a href=\"...\" target=\"_blank\">` tanpa atribut `rel=\"noreferrer\"`."
+      ],
+      "solutions": [
+        "Tambahkan `rel=\"noreferrer\"` pada elemen `<a>` yang memakai `target=\"_blank\"`."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "<a href=\"https://example.com\" target=\"_blank\">Buka</a>",
+          "after": "<a href=\"https://example.com\" target=\"_blank\" rel=\"noreferrer\">Buka</a>"
+        }
+      ],
+      "references": ["https://react.dev/reference/react-dom/components/a"],
+      "severityHint": "warning",
+      "tags": ["jsx", "security", "link"]
+    },
+    {
+      "id": "react.eslint.jsx-no-duplicate-props",
+      "pack": "react",
+      "category": "library",
+      "source": "eslint",
+      "code": "react/jsx-no-duplicate-props",
+      "match": {
+        "type": "substring",
+        "pattern": "No duplicate props allowed",
+        "caseSensitive": false
+      },
+      "title": "Ada prop ganda pada elemen JSX",
+      "simpleExplanation": "Kamu menulis nama prop atau atribut yang sama lebih dari satu kali pada satu elemen JSX.",
+      "technicalExplanation": "Prop duplikat pada JSX dapat menyebabkan prop tertentu saling menimpa (terutama saat dikombinasikan dengan spread props) dan memicu kesalahan logika.",
+      "possibleCauses": [
+        "Menulis `className` dua kali atau menulis prop eksplisit yang tertimpa/menimpa spread props."
+      ],
+      "solutions": [
+        "Hapus prop yang duplikat dan pastikan urutan spread props sudah sesuai."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "<button className=\"btn\" className=\"btn-primary\">Kirim</button>",
+          "after": "<button className=\"btn btn-primary\">Kirim</button>"
+        }
+      ],
+      "references": ["https://react.dev/learn/writing-markup-with-jsx"],
+      "severityHint": "error",
+      "tags": ["jsx", "props", "duplicate"]
+    },
+    {
+      "id": "react.eslint.display-name",
+      "pack": "react",
+      "category": "library",
+      "source": "eslint",
+      "code": "react/display-name",
+      "match": {
+        "type": "substring",
+        "pattern": "Component definition is missing display name",
+        "caseSensitive": false
+      },
+      "title": "Komponen anonim tidak memiliki display name",
+      "simpleExplanation": "Komponen yang dibuat sebagai fungsi anonim sebaiknya diberi nama atau `displayName` agar mudah dikenali saat debugging.",
+      "technicalExplanation": "Aturan `react/display-name` memeriksa komponen (misalnya yang dibungkus `memo` atau `forwardRef`) yang tidak memiliki nama fungsi atau properti `displayName`.",
+      "possibleCauses": [
+        "Mengekspor komponen anonim langsung ke `React.memo(...)` atau `React.forwardRef(...)`."
+      ],
+      "solutions": [
+        "Beri nama pada fungsi komponen sebelum membungkusnya dengan `memo` atau `forwardRef`."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "export const Panel = memo(() => <div>Panel</div>);",
+          "after": "export const Panel = memo(function Panel() {\n  return <div>Panel</div>;\n});"
+        }
+      ],
+      "references": ["https://react.dev/reference/react/memo"],
+      "severityHint": "warning",
+      "tags": ["react", "memo", "debugging"]
+    },
+    {
+      "id": "react.ts.2345-event",
+      "pack": "react",
+      "category": "library",
+      "source": "ts",
+      "code": 2345,
+      "match": {
+        "type": "regex",
+        "pattern": "is not assignable to parameter of type '.*Event",
+        "caseSensitive": false
+      },
+      "title": "Tipe event handler React tidak cocok",
+      "simpleExplanation": "Tipe parameter `event` pada handler (seperti `onChange` atau `onClick`) tidak sesuai dengan tipe event yang diharapkan elemen React.",
+      "technicalExplanation": "Tipe event sintetik React (misalnya `ChangeEvent<HTMLInputElement>` vs `MouseEvent<HTMLButtonElement>`) tidak kompatibel dengan signature handler yang diberikan.",
+      "possibleCauses": [
+        "Salah memakai tipe event untuk elemen HTML yang berbeda (misalnya `ChangeEvent<HTMLDivElement>` pada `<input>`)."
+      ],
+      "solutions": [
+        "Gunakan tipe event yang sesuai dengan elemen JSX terkait (mis. `React.ChangeEvent<HTMLInputElement>` atau `React.MouseEvent<HTMLButtonElement>`)."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "function handleChange(e: React.MouseEvent<HTMLInputElement>) {\n  console.log(e.currentTarget.value);\n}",
+          "after": "function handleChange(e: React.ChangeEvent<HTMLInputElement>) {\n  console.log(e.target.value);\n}"
+        }
+      ],
+      "references": ["https://react.dev/learn/responding-to-events"],
+      "severityHint": "error",
+      "tags": ["events", "tsx", "types"]
+    },
+    {
+      "id": "react.ts.2339-ref",
+      "pack": "react",
+      "category": "library",
+      "source": "ts",
+      "code": 2339,
+      "match": {
+        "type": "regex",
+        "pattern": "Property 'current' does not exist on type",
+        "caseSensitive": false
+      },
+      "title": "Akses properti .current pada ref tidak sesuai tipe",
+      "simpleExplanation": "Kamu mengakses `.current` pada nilai yang bukan ref React atau tipenya belum sesuai.",
+      "technicalExplanation": "TypeScript memeriksa akses `.current` dan menemukan bahwa nilai tersebut bukan `RefObject` / `MutableRefObject` dengan tipe yang diharapkan.",
+      "possibleCauses": [
+        "Salah menginisialisasi `useRef` atau lupa memberikan tipe generik pada `useRef<HTMLInputElement | null>(null)`."
+      ],
+      "solutions": [
+        "Inisialisasi dengan `useRef<T | null>(null)` dan periksa `ref.current` sebelum digunakan."
+      ],
+      "examples": [
+        {
+          "language": "tsx",
+          "before": "const inputRef = useRef();\ninputRef.current.focus();",
+          "after": "const inputRef = useRef<HTMLInputElement | null>(null);\ninputRef.current?.focus();"
+        }
+      ],
+      "references": ["https://react.dev/reference/react/useRef"],
+      "severityHint": "error",
+      "tags": ["ref", "hooks", "tsx"]
     }
   ]
 }
